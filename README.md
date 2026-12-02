@@ -178,3 +178,114 @@ local SemArt files. Back up checkpoints separately from Git.
 
 The report section overwrites generated files for the explicitly selected run.
 For a new training run, download its folder and change `RUN_NAME` before plotting.
+
+## Artist-disjoint baseline experiments on PACE
+
+Copy `prepare_splits.py` alongside `semart.ipynb` in the remote project directory.
+The helper uses only the Python standard library; split creation needs no GPU.
+From that directory, prepare the partition **once**:
+
+```bash
+python prepare_splits.py --semart-root SemArt --output-dir splits/artist_disjoint_seed42 --seed 42
+```
+
+This combines the official metadata partitions, preserves `ORIGINAL_SPLIT`, and
+normalizes author labels with Unicode NFKC, case folding, and collapsed whitespace.
+It excludes empty author labels, labels beginning with unknown/anonymous/anon/
+unidentified, and explicit missing-value labels. Excluded IDs and raw labels are
+recorded in `manifest.json`. Named artist aliases are not fuzzy-matched; different
+names for the same person can remain a limitation. Review the recorded artist groups
+before training and freeze the policy and partition before comparing models.
+
+Whole artist groups are allocated toward 80%/10%/10% of eligible paintings, using
+largest groups first, seeded tie ordering, and target-weighted squared count error.
+Actual proportions can differ because artists cannot be divided. The command prints
+painting/artist counts, actual fractions, and exclusion count. It saves UTF-8
+`train.tsv`, `val.tsv`, `test.tsv`, and a manifest containing artist groups, artwork
+IDs, source hashes, partition hashes, policy, and seed. It checks nonempty partitions,
+coverage, artist/ID disjointness, and image existence. It refuses to overwrite an
+existing directory. Back up this folder with your run evidence; it defines the
+benchmark shared by every adaptation experiment.
+
+Verify an existing partition without regenerating it:
+
+```bash
+python prepare_splits.py --semart-root SemArt --output-dir splits/artist_disjoint_seed42 --verify-only
+```
+
+In the notebook's **Fine Tuning (Projection Only)** configuration cell, set:
+
+```python
+SPLIT_PROTOCOL = "artist_disjoint"
+SPLIT_DIRECTORY = "artist_disjoint_seed42"
+SMOKE_TEST = False
+RESUME_FROM = None
+```
+
+Run that fine-tuning section in order on the PACE GPU kernel. Epoch 0 evaluates
+frozen float32 CLIP against the complete artist-disjoint validation gallery. The
+next three epochs train projections on the saved training partition; validation
+MRR selects the checkpoint, including epoch 0 as a candidate. Run outputs retain
+the split identity, baseline/best rankings, history, metrics, and checkpoints.
+The loader verifies all saved split metadata but supplies only train/validation
+records to training; the test partition is not encoded or scored.
+
+Use `SPLIT_PROTOCOL = "official"` to retain the original benchmark. Older official
+checkpoints remain resumable without the new selector in their configuration.
+Artist-disjoint checkpoints cannot resume against a different partition. The early
+notebook smoke/baseline exploration cells still use the official validation data;
+the selector applies to the fine-tuning section and its matched epoch-0 baseline.
+The local milestone report section remains specific to the original official-split
+report; do not use it to label a new artist-disjoint run.
+
+New runs record GPU model and CUDA runtime in `provenance.json`, and training/
+validation seconds and peak allocated GPU bytes per epoch in `history.json`.
+Timing excludes checkpoint writes; first-epoch timing includes the parameter-update
+audit. Peak allocated bytes include training and validation and are not total device
+memory usage. Use measured epochs to budget subsequent PACE jobs.
+
+CPU-only split verification tests (no dataset download or PyTorch required):
+
+```bash
+python -m unittest discover -s tests -p 'test_prepare_splits.py' -v
+```
+
+## Completed artist-disjoint experiment and handoff
+
+Run `projection_f090c419` completed three epochs of comment-only projection adaptation
+with seed 42; epoch 3 was selected by validation MRR. It used 16,708 training pairs
+and a 2,089-painting validation gallery with no normalized artist-group overlap.
+Frozen/adapted MRR was 0.1805/0.2172 and Recall@1 was 10.05%/12.54%.
+These are validation-selected, single-seed results; the test set remains unevaluated.
+
+- [Run summary, conditions, limitations and next steps](results/projection_f090c419/README.md)
+- [Saved run evidence](results/projection_f090c419/source_evidence/)
+- [Exact shared partition](splits/artist_disjoint_seed42/manifest.json)
+
+The next experiment is H1: implement comment-plus-metadata inputs and run projection
+adaptation on the official and saved artist-disjoint splits. Existing comment-only
+runs provide controls if the text-budget policy remains compatible. Do not recreate
+the artist-disjoint split. Partial encoder and image-only adaptation (H2/H3) are
+not implemented yet.
+
+New clones need the original SemArt files and a PACE Python environment separately.
+The notebook uses `Path.home() / "scratch" / "semantic-art-retrieval"` for its PACE
+project root; set that explicitly if your remote folder differs. OnDemand GPU VS Code
+can run the notebook directly using the `semantic-art` environment. Its GPU allocation
+replaces a separate `srun` request for that session.
+
+The completed run used the CUDA 12.8 PyTorch build; the CUDA 12.6 build failed on the
+allocated Blackwell GPU. The recorded pairing can be installed inside the environment:
+
+```bash
+mkdir -p ~/scratch/.cache/pip
+export PIP_CACHE_DIR="$HOME/scratch/.cache/pip"
+python -m pip install torch==2.9.1 torchvision==0.24.1 --index-url https://download.pytorch.org/whl/cu128
+python -m pip install -r requirements.txt
+```
+
+Check a real CUDA tensor operation, not only `torch.cuda.is_available()`, before
+training. The pip cache setting keeps large installation downloads out of home.
+Model checkpoints remain ignored under `artifacts/projection_f090c419/`; transfer
+and back them up separately. The run README identifies the two required checkpoint
+files; a shared download location has not yet been configured.

@@ -1,0 +1,44 @@
+{
+  "config": {
+    "checkpoint": "ViT-B/32",
+    "split_protocol": "artist_disjoint",
+    "batch_size": 32,
+    "epochs": 3,
+    "learning_rate": 1e-05,
+    "weight_decay": 0.01,
+    "seed": 42,
+    "truncate": true,
+    "adaptation": "projection_only",
+    "smoke_test": false,
+    "query_fields": [
+      "DESCRIPTION"
+    ],
+    "dtype": "float32",
+    "selection_metric": "mrr"
+  },
+  "best_epoch": 3,
+  "baseline_metrics": {
+    "num_queries": 2089,
+    "gallery_size": 2089,
+    "recall@1": 0.10052657127380371,
+    "recall@5": 0.2489229291677475,
+    "recall@10": 0.34992820024490356,
+    "mrr": 0.18047459423542023
+  },
+  "best_metrics": {
+    "num_queries": 2089,
+    "gallery_size": 2089,
+    "recall@1": 0.12541885673999786,
+    "recall@5": 0.3044518828392029,
+    "recall@10": 0.40210628509521484,
+    "mrr": 0.21722064912319183
+  },
+  "checkpoint_reproduced": true,
+  "update_checks": {
+    "projection_max_abs_changes": {
+      "text_projection": 1.0013580322265625e-05,
+      "visual.proj": 1.0013580322265625e-05
+    },
+    "all_frozen_parameters_unchanged": true
+  }
+}
