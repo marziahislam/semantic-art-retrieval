@@ -1,0 +1,152 @@
+{
+  "train": {
+    "pairs": 19244,
+    "text_mode": "comment_only",
+    "comment_budget": 35,
+    "comment_lengths": {
+      "min": 4,
+      "median": 87,
+      "p95": 390,
+      "max": 1605
+    },
+    "comment_truncated_rows": 15812,
+    "legacy_comment_truncated_rows": 10864,
+    "input_ids_sha256": "46475b1307f7dad4c4f210f1328eca726229e1cb87063754e3aa721b97c700ab",
+    "comment_prefixes_sha256": "e5956ed1307be9a0fd06608b79dbb8417864956d5806eda6ee0db6a156d96d69",
+    "metadata_fields": {
+      "TECHNIQUE": {
+        "missing_rows": 23,
+        "truncated_rows": 837,
+        "missing_fraction": 0.0011951777177302016,
+        "truncated_fraction": 0.04349407607565994,
+        "original_value_lengths": {
+          "min": 1,
+          "median": 10,
+          "p95": 14,
+          "max": 39
+        },
+        "value_budget": 14,
+        "included_rows": 0
+      },
+      "TYPE": {
+        "missing_rows": 0,
+        "truncated_rows": 0,
+        "missing_fraction": 0.0,
+        "truncated_fraction": 0.0,
+        "original_value_lengths": {
+          "min": 1,
+          "median": 1,
+          "p95": 2,
+          "max": 3
+        },
+        "value_budget": 3,
+        "included_rows": 0
+      },
+      "DATE": {
+        "missing_rows": 2139,
+        "truncated_rows": 533,
+        "missing_fraction": 0.11115152774890875,
+        "truncated_fraction": 0.027696944502182498,
+        "original_value_lengths": {
+          "min": 1,
+          "median": 5,
+          "p95": 7,
+          "max": 23
+        },
+        "value_budget": 7,
+        "included_rows": 0
+      },
+      "SCHOOL": {
+        "missing_rows": 0,
+        "truncated_rows": 217,
+        "missing_fraction": 0.0,
+        "truncated_fraction": 0.011276241945541467,
+        "original_value_lengths": {
+          "min": 1,
+          "median": 1,
+          "p95": 2,
+          "max": 3
+        },
+        "value_budget": 2,
+        "included_rows": 0
+      }
+    },
+    "comment_truncated_fraction": 0.8216586988152151,
+    "legacy_comment_truncated_fraction": 0.5645395967574309
+  },
+  "val": {
+    "pairs": 1069,
+    "text_mode": "comment_only",
+    "comment_budget": 35,
+    "comment_lengths": {
+      "min": 7,
+      "median": 84,
+      "p95": 385,
+      "max": 1090
+    },
+    "comment_truncated_rows": 859,
+    "legacy_comment_truncated_rows": 588,
+    "input_ids_sha256": "6df11b8595ff1a584e66af64e23f750dddc502b3b97e57dff93686bb6ccb6d9d",
+    "comment_prefixes_sha256": "d6f53bbdabd80dae61ff72f3bdaad8edc72eb6d1a984b0bab259fe7fc04ec6e2",
+    "metadata_fields": {
+      "TECHNIQUE": {
+        "missing_rows": 1,
+        "truncated_rows": 57,
+        "missing_fraction": 0.0009354536950420954,
+        "truncated_fraction": 0.05332086061739944,
+        "original_value_lengths": {
+          "min": 1,
+          "median": 10,
+          "p95": 15,
+          "max": 33
+        },
+        "value_budget": 14,
+        "included_rows": 0
+      },
+      "TYPE": {
+        "missing_rows": 0,
+        "truncated_rows": 0,
+        "missing_fraction": 0.0,
+        "truncated_fraction": 0.0,
+        "original_value_lengths": {
+          "min": 1,
+          "median": 1,
+          "p95": 2,
+          "max": 3
+        },
+        "value_budget": 3,
+        "included_rows": 0
+      },
+      "DATE": {
+        "missing_rows": 137,
+        "truncated_rows": 36,
+        "missing_fraction": 0.12815715622076707,
+        "truncated_fraction": 0.03367633302151544,
+        "original_value_lengths": {
+          "min": 1,
+          "median": 5,
+          "p95": 7,
+          "max": 13
+        },
+        "value_budget": 7,
+        "included_rows": 0
+      },
+      "SCHOOL": {
+        "missing_rows": 0,
+        "truncated_rows": 17,
+        "missing_fraction": 0.0,
+        "truncated_fraction": 0.015902712815715623,
+        "original_value_lengths": {
+          "min": 1,
+          "median": 1,
+          "p95": 2,
+          "max": 3
+        },
+        "value_budget": 2,
+        "included_rows": 0
+      }
+    },
+    "comment_truncated_fraction": 0.80355472404116,
+    "legacy_comment_truncated_fraction": 0.5500467726847521
+  }
+}

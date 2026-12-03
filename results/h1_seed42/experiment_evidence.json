@@ -1,0 +1,200 @@
+{
+  "experiment": "h1_metadata",
+  "policy": "../../splits/h1_text_policy.json",
+  "text_policy_sha256": "18a488072ba887272d135491a7d637a30982491d35e95c4895a37807b2d5f511",
+  "conditions": [
+    {
+      "run": "h1_artist_disjoint_comment_metadata_04f2db0e",
+      "evidence_path": "../h1_artist_disjoint_comment_metadata_04f2db0e/source_evidence",
+      "selected_epoch": 3,
+      "checkpoint_reproduced": true
+    },
+    {
+      "run": "h1_artist_disjoint_comment_only_863fad2a",
+      "evidence_path": "../h1_artist_disjoint_comment_only_863fad2a/source_evidence",
+      "selected_epoch": 2,
+      "checkpoint_reproduced": true
+    },
+    {
+      "run": "h1_official_comment_metadata_157f37ae",
+      "evidence_path": "../h1_official_comment_metadata_157f37ae/source_evidence",
+      "selected_epoch": 3,
+      "checkpoint_reproduced": true
+    },
+    {
+      "run": "h1_official_comment_only_b6c26b77",
+      "evidence_path": "../h1_official_comment_only_b6c26b77/source_evidence",
+      "selected_epoch": 3,
+      "checkpoint_reproduced": true
+    }
+  ],
+  "metrics": [
+    {
+      "split": "official",
+      "text_mode": "comment_only",
+      "stage": "frozen",
+      "queries": 1069,
+      "gallery_size": 1069,
+      "selected_epoch": 0,
+      "recall@1": 0.14967259764671326,
+      "recall@5": 0.32273152470588684,
+      "recall@10": 0.4106641709804535,
+      "mrr": 0.23836812376976013,
+      "run": "artifacts/h1_official_comment_only_b6c26b77"
+    },
+    {
+      "split": "official",
+      "text_mode": "comment_only",
+      "stage": "adapted",
+      "queries": 1069,
+      "gallery_size": 1069,
+      "selected_epoch": 3,
+      "recall@1": 0.17680074274539948,
+      "recall@5": 0.38727784156799316,
+      "recall@10": 0.5042095184326172,
+      "mrr": 0.2839149832725525,
+      "run": "artifacts/h1_official_comment_only_b6c26b77"
+    },
+    {
+      "split": "official",
+      "text_mode": "comment_metadata",
+      "stage": "frozen",
+      "queries": 1069,
+      "gallery_size": 1069,
+      "selected_epoch": 0,
+      "recall@1": 0.16276894509792328,
+      "recall@5": 0.3414405882358551,
+      "recall@10": 0.44995322823524475,
+      "mrr": 0.25920403003692627,
+      "run": "artifacts/h1_official_comment_metadata_157f37ae"
+    },
+    {
+      "split": "official",
+      "text_mode": "comment_metadata",
+      "stage": "adapted",
+      "queries": 1069,
+      "gallery_size": 1069,
+      "selected_epoch": 3,
+      "recall@1": 0.21796071529388428,
+      "recall@5": 0.4798877537250519,
+      "recall@10": 0.598690390586853,
+      "mrr": 0.3431397080421448,
+      "run": "artifacts/h1_official_comment_metadata_157f37ae"
+    },
+    {
+      "split": "artist_disjoint",
+      "text_mode": "comment_only",
+      "stage": "frozen",
+      "queries": 2089,
+      "gallery_size": 2089,
+      "selected_epoch": 0,
+      "recall@1": 0.07611297070980072,
+      "recall@5": 0.199138343334198,
+      "recall@10": 0.2733365297317505,
+      "mrr": 0.14394158124923706,
+      "run": "artifacts/h1_artist_disjoint_comment_only_863fad2a"
+    },
+    {
+      "split": "artist_disjoint",
+      "text_mode": "comment_only",
+      "stage": "adapted",
+      "queries": 2089,
+      "gallery_size": 2089,
+      "selected_epoch": 2,
+      "recall@1": 0.09047391265630722,
+      "recall@5": 0.23504069447517395,
+      "recall@10": 0.32455721497535706,
+      "mrr": 0.16711945831775665,
+      "run": "artifacts/h1_artist_disjoint_comment_only_863fad2a"
+    },
+    {
+      "split": "artist_disjoint",
+      "text_mode": "comment_metadata",
+      "stage": "frozen",
+      "queries": 2089,
+      "gallery_size": 2089,
+      "selected_epoch": 0,
+      "recall@1": 0.08233604580163956,
+      "recall@5": 0.22403064370155334,
+      "recall@10": 0.31019628047943115,
+      "mrr": 0.1603022962808609,
+      "run": "artifacts/h1_artist_disjoint_comment_metadata_04f2db0e"
+    },
+    {
+      "split": "artist_disjoint",
+      "text_mode": "comment_metadata",
+      "stage": "adapted",
+      "queries": 2089,
+      "gallery_size": 2089,
+      "selected_epoch": 3,
+      "recall@1": 0.11823838949203491,
+      "recall@5": 0.2939205467700958,
+      "recall@10": 0.4116802215576172,
+      "mrr": 0.2127501219511032,
+      "run": "artifacts/h1_artist_disjoint_comment_metadata_04f2db0e"
+    }
+  ],
+  "metadata_effects": [
+    {
+      "split": "official",
+      "stage": "frozen",
+      "mrr_absolute_gain": 0.020835906267166138,
+      "mrr_relative_gain_percent": 8.741062327315019,
+      "recall@1_gain_percentage_points": 1.3096347451210022,
+      "recall@5_gain_percentage_points": 1.8709063529968262,
+      "recall@10_gain_percentage_points": 3.928905725479126
+    },
+    {
+      "split": "official",
+      "stage": "adapted",
+      "mrr_absolute_gain": 0.059224724769592285,
+      "mrr_relative_gain_percent": 20.860020872071328,
+      "recall@1_gain_percentage_points": 4.11599725484848,
+      "recall@5_gain_percentage_points": 9.260991215705872,
+      "recall@10_gain_percentage_points": 9.448087215423584
+    },
+    {
+      "split": "artist_disjoint",
+      "stage": "frozen",
+      "mrr_absolute_gain": 0.01636071503162384,
+      "mrr_relative_gain_percent": 11.36621877405599,
+      "recall@1_gain_percentage_points": 0.6223075091838837,
+      "recall@5_gain_percentage_points": 2.4892300367355347,
+      "recall@10_gain_percentage_points": 3.6859750747680664
+    },
+    {
+      "split": "artist_disjoint",
+      "stage": "adapted",
+      "mrr_absolute_gain": 0.04563066363334656,
+      "mrr_relative_gain_percent": 27.30421944438426,
+      "recall@1_gain_percentage_points": 2.776447683572769,
+      "recall@5_gain_percentage_points": 5.8879852294921875,
+      "recall@10_gain_percentage_points": 8.712300658226013
+    }
+  ],
+  "conclusion": {
+    "adapted_metadata_relative_gain_difference_percentage_points": -6.444198572312931,
+    "single_seed_direction": "opposes H1 predicted direction",
+    "hardware_by_condition": {
+      "artist_disjoint/comment_metadata": {
+        "gpu": "Quadro RTX 6000",
+        "cuda_runtime": "12.8"
+      },
+      "artist_disjoint/comment_only": {
+        "gpu": "Quadro RTX 6000",
+        "cuda_runtime": "12.8"
+      },
+      "official/comment_metadata": {
+        "gpu": "Tesla V100-PCIE-16GB",
+        "cuda_runtime": "12.8"
+      },
+      "official/comment_only": {
+        "gpu": "Tesla V100-PCIE-16GB",
+        "cuda_runtime": "12.8"
+      }
+    },
+    "limitations": "Validation-selected single-seed descriptive comparison, not statistical confirmation. Splits differ in training/gallery size and composition; artist overlap is not isolated."
+  },
+  "verification": "Saved metrics independently recalculated from baseline/best ranks; config/history/policy, paired split membership, comment-prefix hashes, environment, first-step parameter checks and source split identities checked.",
+  "test_evaluated": false
+}

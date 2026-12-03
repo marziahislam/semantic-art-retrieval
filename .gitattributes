@@ -1,3 +1,7 @@
 # Preserve byte-for-byte evidence: partition and source hashes depend on it.
 splits/artist_disjoint_seed42/*.tsv -text whitespace=-blank-at-eol,cr-at-eol
 results/projection_f090c419/source_evidence/*.csv -text whitespace=-blank-at-eol,cr-at-eol
+results/h1_*/source_evidence/*.csv -text whitespace=-blank-at-eol,cr-at-eol
+splits/artist_disjoint_seed42/manifest.json -text
+splits/h1_text_policy.json -text
+results/h1_*/source_evidence/*.json -text

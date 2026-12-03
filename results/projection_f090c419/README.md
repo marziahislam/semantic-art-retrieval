@@ -75,3 +75,12 @@ versions across existing controls and keep paired comparisons matched where poss
 Use validation for development and reserve test evaluation until choices are fixed.
 The existing milestone report generator is specific to the official-split run and
 has not been extended to this experiment.
+
+
+## Follow-up status
+
+The four controlled H1 runs are complete; see the
+[H1 comparison](../h1_seed42/README.md) for their new 35-token controls and metadata
+results. The original full-comment experiment documented here remains unchanged.
+H2/H3 code is prepared, with training still pending; the root README's current
+handoff records remaining work and checkpoint availability.

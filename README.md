@@ -1,6 +1,67 @@
 # Deep Learning: Semantic Art Retrieval
 CS 7643 / 4644
 
+## Current handoff
+
+| Work | Status | Start here |
+| --- | --- | --- |
+| Official frozen/projection-only baseline | Completed, original full-comment protocol | [Original results](results/projection_90b55b2d/README.md) |
+| Artist-disjoint frozen/projection baseline | Completed, full-comment protocol | [Disjoint results](results/projection_f090c419/README.md) |
+| H1 metadata experiment | All four training runs and aggregate validation analysis completed | [H1 results and limitations](results/h1_seed42/README.md) |
+| H2 block-depth / H3 image-only ablations | Code prepared and CPU-tested; PACE training pending | [Encoder run instructions](#h2-and-h3-selective-encoder-adaptation) |
+| Final test evaluation | Not implemented/performed yet | Freeze validation choices, implement checkpoint evaluation, then evaluate both reserved test splits |
+| Final qualitative analysis/report/video | Pending | Existing original-run figures are available; new H1/H2/H3 interpretation and final deliverables remain |
+
+**H1 finding:** metadata increases adapted MRR by 20.86% relative on the official
+split and 27.30% on the artist-disjoint split, opposite H1's predicted direction.
+This is preliminary, single-seed validation evidence, not a significance or test claim.
+The comment-only controls are budgeted to 35 tokens and are distinct from the older
+full-comment results. The exact shared [text policy](splits/h1_text_policy.json)
+and [artist-disjoint partition](splits/artist_disjoint_seed42/manifest.json) are committed.
+
+A teammate continuing H2/H3 needs the repository, original SemArt data and a working
+PACE `semantic-art` environment. H2/H3 start from pretrained CLIP, so earlier adapted
+weights are not prerequisites. Run the standalone `semart_encoder_ablation.ipynb`
+with `prepare_splits.py` and `encoder_adaptation.py` alongside it; use
+`compare_encoder_ablations.py` for completed comparisons. Four both-encoder runs
+(two/four blocks on official/disjoint) cover H2; one additional disjoint image-only
+two-block run covers H3 by reusing the disjoint both-encoder two-block reference.
+Neither full H2/H3 runs nor GPU runtime for them have been measured in this checkout.
+
+To finish the coding after those runs:
+
+1. Verify/export H2/H3 results and assess the predicted Recall directions.
+2. Select configurations from validation only; implement evaluation that restores
+   each adapter schema and evaluates the official and artist-disjoint test galleries.
+   The H1 text modes/policy and H2/H3 full-comment policy must remain distinct.
+3. Produce representative improvements, regressions and visible-content/contextual
+   failure examples from the selected runs. Existing helpers cover the original
+   experiment only; extend them for the new methods as needed.
+4. Assemble final report tables/figures, reproducibility/data limitations, hypothesis
+   conclusions and technical team contributions; complete the separately specified video.
+
+**Storage convention:** match the original repository: code, small JSON/CSV evidence,
+tables and PNG/SVG report figures go in Git under `results/`; datasets, environments,
+caches and model/optimizer binaries stay ignored. All four H1 run evidence folders
+are committed under their corresponding `results/h1_*/source_evidence/` paths.
+`compare_h1.py` accepts these folders directly, so analysis needs no model weights.
+
+**Checkpoint handoff still requires a separate transfer.** The tracked
+[checkpoint inventory](results/checkpoint_inventory.json) lists filenames, sizes,
+SHA256 hashes and purposes for the weights present in the originating local checkout.
+These binaries are NOT included in a clone and no shared download URL is configured.
+Transfer the listed `best_projections.pt` / `last_training.pt` files to team storage
+or the recipient's PACE account before evaluating/resuming existing models. The
+original official `projection_90b55b2d` weights are not present here; request them from
+the original trainer if that model is needed for final evaluation. Do not silently
+retrain a model and label it as the existing checkpoint.
+
+Original SemArt images/metadata also need to be obtained separately. The
+[official dataset page](https://researchdata.aston.ac.uk/id/eprint/380/) provides the
+archive; place the three official CSVs and `Images/` under `SemArt/`. Source metadata
+hashes in the saved split/run manifests check that the benchmark files match.
+
+
 ## Research questions
 
 1. Does adaptation of pretrained CLIP improve text-to-painting retrieval on SemArt?
@@ -262,11 +323,11 @@ These are validation-selected, single-seed results; the test set remains unevalu
 - [Saved run evidence](results/projection_f090c419/source_evidence/)
 - [Exact shared partition](splits/artist_disjoint_seed42/manifest.json)
 
-The next experiment is H1: implement comment-plus-metadata inputs and run projection
-adaptation on the official and saved artist-disjoint splits. Existing comment-only
-runs provide controls if the text-budget policy remains compatible. Do not recreate
-the artist-disjoint split. Partial encoder and image-only adaptation (H2/H3) are
-not implemented yet.
+H1 is now complete; see [the four-condition comparison](results/h1_seed42/README.md).
+Its fair controls use 35-token comments, so the earlier full-comment runs remain
+separate reference experiments. Do not recreate the artist-disjoint split.
+H2/H3 implementation is prepared in `semart_encoder_ablation.ipynb`; full PACE
+training and final test evaluation remain pending.
 
 New clones need the original SemArt files and a PACE Python environment separately.
 The notebook uses `Path.home() / "scratch" / "semantic-art-retrieval"` for its PACE
@@ -289,3 +350,284 @@ training. The pip cache setting keeps large installation downloads out of home.
 Model checkpoints remain ignored under `artifacts/projection_f090c419/`; transfer
 and back them up separately. The run README identifies the two required checkpoint
 files; a shared download location has not yet been configured.
+
+## H1: controlled metadata comparison
+
+H1 predicts a larger relative metadata gain in MRR on the official split than on
+artist-disjoint validation. Metadata here means `TECHNIQUE`, `TYPE`, `DATE`, and
+`SCHOOL`, in that order; artist names are not appended. This experiment assumes
+those attributes accompany the query. Existing artist mentions in comments remain
+unmasked and should be discussed as a limitation.
+
+### Prepare one shared text policy (CPU, once)
+
+Copy `h1_text.py`, `prepare_splits.py`, `compare_h1.py`, and the updated `semart.ipynb`
+to your PACE project directory. Activate the existing environment, then run:
+
+```bash
+cd ~/scratch/semantic-art-retrieval
+python h1_text.py --semart-root SemArt \
+  --split-dir splits/artist_disjoint_seed42 \
+  --output splits/h1_text_policy.json
+```
+
+This needs CLIP's tokenizer but loads no model weights and uses no GPU. It verifies
+the existing partition and uses ONLY records in the intersection of official train
+and artist-disjoint train to fit budgets (15,071 records in the saved split).
+Neither validation nor test text influences the policy. The script refuses to
+overwrite an existing policy. Keep and share the resulting JSON unchanged for all
+four conditions; don't change budgets based on validation performance.
+
+Each field's starting value budget is its training-intersection 95th-percentile
+BPE length. The largest value budget is repeatedly reduced until metadata labels,
+values, and separators fit within the default 40-token metadata limit. Every field
+retains at least one value token. The rest of CLIP's 75 content positions is the
+comment budget. On the current saved training data and recorded CLIP tokenizer,
+this yields **35 comment tokens + up to 40 metadata tokens + BOS/EOS = 77**.
+The command reports the actual allocation and saves all calibration statistics.
+
+Token assembly is explicit: BOS, shared comment prefix, optional labeled metadata
+segments (`Technique:`, `Type:`, `Date:`, `School:`), EOS, then zero padding. Values
+are tokenized and clipped independently so an early long field cannot consume later
+fields. Missing/placeholder values become `missing`. No decoding and re-tokenizing
+of a clipped comment is performed. Both conditions receive exactly the same comment
+prefix; the control does not fill the unused metadata budget with more comment.
+Consequently **the old full-comment runs cannot serve as these budgeted controls**.
+Metadata values can still be clipped, which is measured rather than hidden.
+
+### Run four fresh projection-adaptation experiments
+
+In **Fine Tuning (Projection Only)**, select each row below in turn. Restart the
+kernel between experiments, select the same `semantic-art` environment, and run
+only that section. Keep `SMOKE_TEST = False`, `RESUME_FROM = None`,
+`TEXT_POLICY_FILE = "h1_text_policy.json"`, and `SPLIT_DIRECTORY = "artist_disjoint_seed42"`.
+
+| Run | `SPLIT_PROTOCOL` | `TEXT_MODE` |
+| --- | --- | --- |
+| Official control | `"official"` | `"comment_only"` |
+| Official metadata | `"official"` | `"comment_metadata"` |
+| Artist-disjoint control | `"artist_disjoint"` | `"comment_only"` |
+| Artist-disjoint metadata | `"artist_disjoint"` | `"comment_metadata"` |
+
+Use the same Python environment, CLIP revision, seed, batch size, learning rate,
+weight decay, epoch budget and preprocessing. Prefer the same GPU type when available;
+hardware differences are recorded in the comparison. All runs start from pretrained
+CLIP, not earlier adapted checkpoints. Epoch 0 supplies the corresponding frozen
+baseline; each adapted checkpoint is selected by validation MRR. The test partition
+is not encoded or scored.
+
+Runs are named `artifacts/h1_<split>_<text_mode>_<id>/`. Each saves the ordinary run
+evidence plus `text_policy.json` and `text_audit.json`. The audit includes per-split
+comment truncation rates, ordinary 75-content-token truncation rates, field missingness
+and clipping rates/lengths, field inclusion counts, and token hashes. Metadata field
+statistics in control runs describe potential metadata, while `included_rows` is 0.
+The policy and its hash are embedded in config/checkpoints; resume rejects changed
+modes, policy, settings or splits. Use `TEXT_MODE = "legacy_comment"` to resume the
+earlier full-comment experiments; leave it off for H1.
+
+### Compare completed runs (CPU)
+
+Substitute the four actual run directories printed by the notebook:
+
+```bash
+python compare_h1.py --runs \
+  artifacts/h1_official_comment_only_ID \
+  artifacts/h1_official_comment_metadata_ID \
+  artifacts/h1_artist_disjoint_comment_only_ID \
+  artifacts/h1_artist_disjoint_comment_metadata_ID \
+  --output results/h1_seed42 --plot
+```
+
+The comparator checks config/history/checkpoint-selection consistency, exact policy
+identity, paired split membership and comment-prefix hashes, environment/preprocessing
+agreement, and independently recalculates metrics from rankings. It rejects old
+full-comment controls and smoke runs. No model weights, images, or GPU are needed;
+`--plot` needs matplotlib. It refuses to replace an existing output directory.
+
+Outputs include metrics for all eight frozen/adapted conditions, absolute and relative
+metadata MRR gains, Recall changes in percentage points, a descriptive direction check
+for H1, hardware records, and PNG/SVG gain plots. Relative gain is
+`100 * (MRR_metadata / MRR_comment_only - 1)`, calculated separately within each split.
+The reported difference subtracts the artist-disjoint relative gain from the official
+relative gain. Positive values match H1's prediction; zero or negative values do not.
+Single-seed, validation-selected differences do not establish statistical significance.
+Differences in training/gallery size and composition also prevent isolating artist
+overlap as the sole cause. Reserve final test evaluation until development is fixed.
+
+Back up each run and the shared policy, and retain the original splits unchanged.
+For a Git handoff, copy the new runs' JSON/CSV evidence under `results/` as with the
+previous experiment, including their text policy/audits. Keep model weights outside
+Git. The old milestone report generator does not support H1.
+
+H1 CPU checks (synthetic fixtures; no PyTorch installation required):
+
+```bash
+python -m unittest discover -s tests -p '*h1*.py' -v
+```
+
+## H2 and H3: selective encoder adaptation
+
+Use **`semart_encoder_ablation.ipynb`**, a separate seven-cell training notebook.
+The H1 notebook and its run folders are unchanged by this addition. Finish active
+H1 runs before replacing files or restarting their kernel on PACE. For encoder
+experiments, upload the new notebook, `encoder_adaptation.py`,
+`compare_encoder_ablations.py`, and the existing `prepare_splits.py` into the same
+remote project folder. No additional package dependencies are required beyond the
+working `semantic-art` environment.
+
+### Comparisons and run order
+
+H2 predicts that unfreezing the final **four** blocks of both encoders gives higher
+Recall@1/5/10 on the official split but lower Recall@1/5/10 on artist-disjoint data
+than unfreezing the final **two** blocks. Both projections train in both conditions.
+H3 predicts that image-only adaptation gives higher artist-disjoint Recall@1/5/10
+than adapting both encoders with the same selected image blocks. For H3 we fix the
+depth to two blocks and reuse H2's artist-disjoint both-encoder reference.
+
+Exactly **five fresh runs** cover both hypotheses; only four are needed for H2:
+
+| Suggested order | Used for | `SPLIT_PROTOCOL` | `ENCODER_MODE` | `UNFREEZE_BLOCKS` |
+| --- | --- | --- | --- | ---: |
+| 1 | H2 and H3 shared reference | `"artist_disjoint"` | `"both"` | 2 |
+| 2 | H3 image-only condition | `"artist_disjoint"` | `"image_only"` | 2 |
+| 3 | H2 disjoint four-block condition | `"artist_disjoint"` | `"both"` | 4 |
+| 4 | H2 official two-block reference | `"official"` | `"both"` | 2 |
+| 5 | H2 official four-block condition | `"official"` | `"both"` | 4 |
+
+H2 can be prioritized by doing runs 1, 3, 4, 5 before run 2. The proposed order above
+finishes H3 earlier while building the same H2 evidence. Do not run a second copy of
+the shared reference just for H3. If time is limited, describe incomplete hypotheses
+honestly rather than inferring missing results.
+
+### What changes and what stays fixed
+
+All encoder runs use **full comment-only inputs with ordinary 77-position CLIP
+truncation**, not H1's 35-token prefixes. This isolates the encoder comparisons from
+metadata/text-budget changes and follows the original comment-only benchmark.
+H1's shorter-comment results cannot substitute for these runs. Each encoder run
+recomputes a matched frozen baseline on its own complete validation gallery.
+
+Use pretrained OpenAI CLIP ViT-B/32, float32, batch size 32, AdamW learning rate 1e-5,
+weight decay 0.01, clipping norm 1.0, seed 42, and three epochs. Keep preprocessing,
+full-gallery ranking, validation-MRR checkpoint selection, and all optimization
+settings fixed within each comparison. The earlier checkpoint wins exact MRR ties;
+epoch 0 can win. Keep the same environment/CLIP revision for all runs, and preferably
+the same GPU type. Keep the original artist-disjoint partition unchanged. The test
+partition remains unevaluated.
+
+`encoder_adaptation.py` selects residual blocks by their actual parameter names:
+
+- **Both, final 2:** visual and text blocks 10–11, plus both projections.
+- **Both, final 4:** visual and text blocks 8–11, plus both projections.
+- **Image-only, final 2:** visual blocks 10–11 and `visual.proj`; every text-side
+  parameter, including `text_projection`, remains frozen.
+
+Block numbering is zero-based. Embeddings, visual stem, layer norms outside selected
+residual blocks, and logit scale remain frozen in every condition. Layer norms inside
+selected blocks train with those blocks. Encoder behavior stays in evaluation mode;
+autograd remains enabled for selected parameters. The first optimizer step checks
+finite gradients and a nonzero update in each selected block/projection, and exact
+unchanged values for every frozen parameter. Zero-gradient individual entries are
+allowed; an entire selected block/projection receiving no gradient is rejected.
+
+Expected trainable counts, checked against the actual OpenAI ViT-B/32 architecture:
+
+| Adaptation | Trainable parameters |
+| --- | ---: |
+| Both encoders, final 2 | 21,135,872 |
+| Both encoders, final 4 | 41,616,384 |
+| Image-only, final 2 | 14,568,960 |
+
+### Running and recovering on PACE
+
+In the new notebook, choose the run's three settings from the table, then leave:
+
+```python
+SMOKE_TEST = False
+RESUME_FROM = None
+```
+
+Select the working `semantic-art` kernel and run its seven cells in order. Restart
+the kernel between conditions. No H1 policy generation or H1 text-helper upload is
+needed for this notebook. A new run directory is created under
+`artifacts/encoder_<split>_<mode>_<depth>blocks_<id>/`. Wait for final restored-metric
+verification before considering a condition complete.
+
+For a quick implementation/memory smoke check, set `SMOKE_TEST = True`. This uses
+128 training / 64 validation pairs for one epoch and creates a separate run folder.
+Those scores are not comparable with the full gallery. Return `SMOKE_TEST = False`
+and `RESUME_FROM = None` before the full run. Do not change batch size for only one
+condition after an out-of-memory error; choose a common feasible size and rerun the
+paired conditions if a change is required.
+
+Measure the first full training epoch and validation pass using `history.json`.
+The logs include training/validation seconds and peak allocated GPU bytes. Request
+time based on those measurements; CPU image loading, GPU type, and selected encoder
+depth affect duration. No GPU runtime has been measured locally for these methods.
+
+To resume an interrupted run, set `RESUME_FROM` to its absolute `last_training.pt`
+path, keep its split, mode, block depth, and other settings unchanged, then rerun all
+seven cells. Resume starts after the last completed epoch and repeats a partial
+epoch. The total epoch budget may be increased deliberately, but paired comparisons
+must use the same budget. Existing H1/projection-only checkpoints cannot be used as
+encoder checkpoints. Each fresh condition must start from pretrained CLIP.
+
+### Checkpoints and evidence
+
+The old projection-only checkpoint format is insufficient once encoder blocks train.
+The new schema saves **every trainable encoder and projection parameter**, selected
+parameter names/shapes, and the configured adaptation specification:
+
+- `best_trainable.pt`: selected trainable weights, metrics, config, split identity.
+- `last_training.pt`: current trainable weights, optimizer, RNG/shuffle states,
+  history, first-step audit, and embedded best state for consistent recovery.
+- `adaptation_spec.json`: selected indices, exact parameter names/shapes and count.
+- Usual `config.json`, `split_manifest.json`, `provenance.json`, `history.json`,
+  `update_checks.json`, `summary.json`, and baseline/epoch/best ranking CSV files.
+
+Restoration reloads the unchanged base CLIP checkpoint, then all saved trainable
+weights; it rejects missing/extra names, incorrect tensor shapes/dtypes, non-finite
+weights, or a changed adaptation specification. Final validation re-evaluates the
+selected weights and checks reproduction of its metrics. Back up the complete run
+folder: encoder checkpoints are substantially larger than projection-only adapters
+and remain outside Git. Small JSON/CSV evidence can be copied into `results/` later.
+
+### H2/H3 comparison commands
+
+Replace the placeholder directory names with your completed runs. Comparison needs
+only their JSON/CSV files, not images, checkpoints, model downloads, or a GPU.
+
+```bash
+python compare_encoder_ablations.py --hypothesis h2 --runs \
+  artifacts/encoder_official_both_2blocks_ID \
+  artifacts/encoder_official_both_4blocks_ID \
+  artifacts/encoder_artist_disjoint_both_2blocks_ID \
+  artifacts/encoder_artist_disjoint_both_4blocks_ID \
+  --output results/h2_seed42 --plot
+
+python compare_encoder_ablations.py --hypothesis h3 --runs \
+  artifacts/encoder_artist_disjoint_both_2blocks_ID \
+  artifacts/encoder_artist_disjoint_image_only_2blocks_ID \
+  --output results/h3_seed42 --plot
+```
+
+The comparator verifies the required conditions, matched optimization and input
+settings, environment/preprocessing, paired split identity, trainable specifications,
+first-step audit, history/selection consistency, and metrics recalculated from saved
+ranks. H3 also requires identical image-side trainable names/shapes. Hardware is
+recorded even if it differs. The commands refuse to overwrite existing result folders.
+
+Outputs: frozen/adapted metrics, within-split Recall differences in percentage points,
+MRR differences and gains over each run's own frozen baseline, logged compute/memory
+summaries, and optional PNG/SVG Recall plots. H2 checks four-minus-two Recall changes
+for a positive sign on official data and a negative sign on disjoint data. H3 checks
+image-only-minus-both for a positive sign at all three Recall cutoffs. Ties and mixed
+directions are reported explicitly. These single-seed validation comparisons do not
+establish significance; keep final test evaluation separate.
+
+CPU checks (PyTorch required for encoder/autograd and notebook integration tests):
+
+```bash
+python -m unittest discover -s tests -p 'test_encoder*.py' -v
+python -m unittest discover -s tests -p 'test_compare_encoder_ablations.py' -v
+```

@@ -1,0 +1,117 @@
+{
+  "checkpoint": "ViT-B/32",
+  "split_protocol": "artist_disjoint",
+  "batch_size": 32,
+  "epochs": 3,
+  "learning_rate": 1e-05,
+  "weight_decay": 0.01,
+  "seed": 42,
+  "truncate": false,
+  "adaptation": "projection_only",
+  "smoke_test": false,
+  "query_fields": [
+    "DESCRIPTION",
+    "TECHNIQUE",
+    "TYPE",
+    "DATE",
+    "SCHOOL"
+  ],
+  "dtype": "float32",
+  "selection_metric": "mrr",
+  "experiment": "h1_metadata",
+  "text_mode": "comment_metadata",
+  "text_policy_sha256": "18a488072ba887272d135491a7d637a30982491d35e95c4895a37807b2d5f511",
+  "text_policy": {
+    "schema_version": 1,
+    "context_length": 77,
+    "tokenizer_sha256": "fbaaa32a99fb673a5b523ced0460bb7f1f666ab47f744db37a5111917aa4530c",
+    "comment_budget": 35,
+    "metadata_budget": 40,
+    "metadata_limit": 40,
+    "fields": [
+      {
+        "name": "TECHNIQUE",
+        "label": "Technique",
+        "label_ids": [
+          1782,
+          697,
+          2319,
+          281
+        ],
+        "value_budget": 14
+      },
+      {
+        "name": "TYPE",
+        "label": "Type",
+        "label_ids": [
+          3877,
+          281
+        ],
+        "value_budget": 3
+      },
+      {
+        "name": "DATE",
+        "label": "Date",
+        "label_ids": [
+          1524,
+          281
+        ],
+        "value_budget": 7
+      },
+      {
+        "name": "SCHOOL",
+        "label": "School",
+        "label_ids": [
+          1228,
+          281
+        ],
+        "value_budget": 2
+      }
+    ],
+    "separator_ids": [
+      269
+    ],
+    "missing_value": "missing",
+    "assembly": "BOS + shared comment prefix + optional labeled metadata segments + EOS + zero padding",
+    "allocation": "training intersection field-value p95; repeatedly shrink largest budget until metadata limit fits",
+    "calibration": {
+      "population": "intersection of official train and saved artist-disjoint train only",
+      "official_train_sha256": "211fcb613a3c0e7647f2b560b314282ab66b9732c2da1373489e9c6e11808e38",
+      "artist_disjoint_manifest_sha256": "858f67daff96ce0486def33af43a834e09337bf1cf179414e10afbfae1d22f01",
+      "pairs": 15071,
+      "ids_sha256": "0e9918d68aa6a720fcc508abcd95edf9bef098bde36dbe7772da4fc61ac221f8",
+      "comment_lengths": {
+        "min": 4,
+        "median": 86,
+        "p95": 389,
+        "max": 1605
+      },
+      "metadata_value_lengths": {
+        "TECHNIQUE": {
+          "min": 1,
+          "median": 10,
+          "p95": 14,
+          "max": 39
+        },
+        "TYPE": {
+          "min": 1,
+          "median": 1,
+          "p95": 3,
+          "max": 3
+        },
+        "DATE": {
+          "min": 1,
+          "median": 5,
+          "p95": 7,
+          "max": 19
+        },
+        "SCHOOL": {
+          "min": 1,
+          "median": 1,
+          "p95": 2,
+          "max": 3
+        }
+      }
+    }
+  }
+}

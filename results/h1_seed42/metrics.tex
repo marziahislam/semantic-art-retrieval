@@ -1,0 +1,14 @@
+\begin{tabular}{lllrrrr}
+\toprule
+Split & Input & Model & R@1 (\%) & R@5 (\%) & R@10 (\%) & MRR \\
+\midrule
+Official & Comment only & Frozen & 14.97 & 32.27 & 41.07 & 0.2384 \\
+Official & Comment only & Projection-only & 17.68 & 38.73 & 50.42 & 0.2839 \\
+Official & Comment + metadata & Frozen & 16.28 & 34.14 & 45.00 & 0.2592 \\
+Official & Comment + metadata & Projection-only & 21.80 & 47.99 & 59.87 & 0.3431 \\
+Artist-disjoint & Comment only & Frozen & 7.61 & 19.91 & 27.33 & 0.1439 \\
+Artist-disjoint & Comment only & Projection-only & 9.05 & 23.50 & 32.46 & 0.1671 \\
+Artist-disjoint & Comment + metadata & Frozen & 8.23 & 22.40 & 31.02 & 0.1603 \\
+Artist-disjoint & Comment + metadata & Projection-only & 11.82 & 29.39 & 41.17 & 0.2128 \\
+\bottomrule
+\end{tabular}

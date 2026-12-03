@@ -1,0 +1,23 @@
+{
+  "adapted_metadata_relative_gain_difference_percentage_points": -6.444198572312931,
+  "single_seed_direction": "opposes H1 predicted direction",
+  "hardware_by_condition": {
+    "official/comment_only": {
+      "gpu": "Tesla V100-PCIE-16GB",
+      "cuda_runtime": "12.8"
+    },
+    "official/comment_metadata": {
+      "gpu": "Tesla V100-PCIE-16GB",
+      "cuda_runtime": "12.8"
+    },
+    "artist_disjoint/comment_only": {
+      "gpu": "Quadro RTX 6000",
+      "cuda_runtime": "12.8"
+    },
+    "artist_disjoint/comment_metadata": {
+      "gpu": "Quadro RTX 6000",
+      "cuda_runtime": "12.8"
+    }
+  },
+  "limitations": "Validation-selected single-seed descriptive comparison, not statistical confirmation. Splits differ in training/gallery size and composition; artist overlap is not isolated."
+}

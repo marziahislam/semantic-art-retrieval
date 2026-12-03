@@ -1,0 +1,88 @@
+{
+  "policy": "Checkpoint binaries remain excluded from Git; source evidence is committed under results/.",
+  "availability": "Present in originating local artifacts/ checkout; transfer separately to team storage/PACE. Not included in a fresh clone.",
+  "shared_download_location": null,
+  "original_official_projection_90b55b2d": "Checkpoint files are absent from this checkout; obtain them from the original trainer for final evaluation of that run.",
+  "files": [
+    {
+      "run": "h1_artist_disjoint_comment_metadata_04f2db0e",
+      "file": "best_projections.pt",
+      "relative_path": "artifacts/h1_artist_disjoint_comment_metadata_04f2db0e/best_projections.pt",
+      "bytes": 3143109,
+      "sha256": "4a06f63e0377841430f0fffceeb1e721ccee87660a0a1dda3b544de530db447e",
+      "purpose": "selected weights for evaluation"
+    },
+    {
+      "run": "h1_artist_disjoint_comment_metadata_04f2db0e",
+      "file": "last_training.pt",
+      "relative_path": "artifacts/h1_artist_disjoint_comment_metadata_04f2db0e/last_training.pt",
+      "bytes": 11024999,
+      "sha256": "2b5aeed3bedcaf89c85a61af8b3ebf986dd532ce921462c864156e5d21d5c4ed",
+      "purpose": "training resume including optimizer/RNG state"
+    },
+    {
+      "run": "h1_artist_disjoint_comment_only_863fad2a",
+      "file": "best_projections.pt",
+      "relative_path": "artifacts/h1_artist_disjoint_comment_only_863fad2a/best_projections.pt",
+      "bytes": 3143045,
+      "sha256": "08b007c332f3ddfcaf53f1afc4cabf46dc55a9b1ad068f233c885d49f058e6da",
+      "purpose": "selected weights for evaluation"
+    },
+    {
+      "run": "h1_artist_disjoint_comment_only_863fad2a",
+      "file": "last_training.pt",
+      "relative_path": "artifacts/h1_artist_disjoint_comment_only_863fad2a/last_training.pt",
+      "bytes": 11024935,
+      "sha256": "65c885bc5092f9b6b3ef06cbf6987d54a420b90344bd0118a0ec955497bf7fea",
+      "purpose": "training resume including optimizer/RNG state"
+    },
+    {
+      "run": "h1_official_comment_metadata_157f37ae",
+      "file": "best_projections.pt",
+      "relative_path": "artifacts/h1_official_comment_metadata_157f37ae/best_projections.pt",
+      "bytes": 3184389,
+      "sha256": "4d6c687f0b9a59af320097399615309911bbcd1f2008da22d1892506696ee9d6",
+      "purpose": "selected weights for evaluation"
+    },
+    {
+      "run": "h1_official_comment_metadata_157f37ae",
+      "file": "last_training.pt",
+      "relative_path": "artifacts/h1_official_comment_metadata_157f37ae/last_training.pt",
+      "bytes": 11066279,
+      "sha256": "54c756722478bcc5ade987b9231531948d96cbfb79f8d409d4f549758b51d975",
+      "purpose": "training resume including optimizer/RNG state"
+    },
+    {
+      "run": "h1_official_comment_only_b6c26b77",
+      "file": "best_projections.pt",
+      "relative_path": "artifacts/h1_official_comment_only_b6c26b77/best_projections.pt",
+      "bytes": 3184325,
+      "sha256": "a06718431bfcb7207eceb4a9438aace4290657ca26d7d6333d99ff850cedd532",
+      "purpose": "selected weights for evaluation"
+    },
+    {
+      "run": "h1_official_comment_only_b6c26b77",
+      "file": "last_training.pt",
+      "relative_path": "artifacts/h1_official_comment_only_b6c26b77/last_training.pt",
+      "bytes": 11066215,
+      "sha256": "4fd336f50e1e7c7e9c7fe1f140415a6601f8ec67bec2607073ae375462025515",
+      "purpose": "training resume including optimizer/RNG state"
+    },
+    {
+      "run": "projection_f090c419",
+      "file": "best_projections.pt",
+      "relative_path": "artifacts/projection_f090c419/best_projections.pt",
+      "bytes": 3141189,
+      "sha256": "ef588fc1e064f896df3fc0f6c1ab55f077e4c6fea40f45ef93208faae4a109d7",
+      "purpose": "selected weights for evaluation"
+    },
+    {
+      "run": "projection_f090c419",
+      "file": "last_training.pt",
+      "relative_path": "artifacts/projection_f090c419/last_training.pt",
+      "bytes": 11023079,
+      "sha256": "2e24f837aebb68f6054cb10d83cb719a4dfb677680d7f3525e4ca68339e4de91",
+      "purpose": "training resume including optimizer/RNG state"
+    }
+  ]
+}
