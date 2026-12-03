@@ -1,0 +1,26 @@
+[
+  {
+    "split": "artist_disjoint",
+    "condition": "both_2blocks",
+    "logged_training_validation_seconds": 1210.256026939489,
+    "peak_gpu_allocated_bytes": 1306417152,
+    "mrr_gain_over_own_frozen": 0.044480741024017334
+  },
+  {
+    "split": "artist_disjoint",
+    "condition": "image_only_2blocks",
+    "logged_training_validation_seconds": 1031.6113451621495,
+    "peak_gpu_allocated_bytes": 1062840832,
+    "mrr_gain_over_own_frozen": 0.038450151681900024
+  },
+  {
+    "split": "artist_disjoint",
+    "reference": "both_2blocks",
+    "treatment": "image_only_2blocks",
+    "mrr_difference": -0.00603058934211731,
+    "recall@1_difference_percentage_points": -0.2393484115600586,
+    "recall@5_difference_percentage_points": -1.4360934495925903,
+    "recall@10_difference_percentage_points": -1.0052680969238281,
+    "all_recall_directions_match_prediction": false
+  }
+]

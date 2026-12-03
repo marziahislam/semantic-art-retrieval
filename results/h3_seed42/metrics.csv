@@ -1,0 +1,5 @@
+split,mode,blocks,stage,trainable_parameters,gallery_size,selected_epoch,recall@1,recall@5,recall@10,mrr,run
+artist_disjoint,both,2,frozen,0,2089,0,0.10052657127380371,0.2489229291677475,0.34992820024490356,0.18047459423542023,artifacts/encoder_artist_disjoint_both_2blocks_7dd65e1b
+artist_disjoint,both,2,adapted,21135872,2089,2,0.13068453967571259,0.32024893164634705,0.41646721959114075,0.22495533525943756,artifacts/encoder_artist_disjoint_both_2blocks_7dd65e1b
+artist_disjoint,image_only,2,frozen,0,2089,0,0.10052657127380371,0.2489229291677475,0.34992820024490356,0.18047459423542023,artifacts/encoder_artist_disjoint_image_only_2blocks_11d228a9
+artist_disjoint,image_only,2,adapted,14568960,2089,1,0.128291055560112,0.30588799715042114,0.40641453862190247,0.21892474591732025,artifacts/encoder_artist_disjoint_image_only_2blocks_11d228a9

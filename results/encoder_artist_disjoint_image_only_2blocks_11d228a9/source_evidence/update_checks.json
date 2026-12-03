@@ -1,0 +1,41 @@
+{
+  "trainable_max_abs_changes": {
+    "visual.proj": 1.0013580322265625e-05,
+    "visual.transformer.resblocks.10.attn.in_proj_weight": 1.0013580322265625e-05,
+    "visual.transformer.resblocks.10.attn.in_proj_bias": 1.049041748046875e-05,
+    "visual.transformer.resblocks.10.attn.out_proj.weight": 1.0013580322265625e-05,
+    "visual.transformer.resblocks.10.attn.out_proj.bias": 1.0073184967041016e-05,
+    "visual.transformer.resblocks.10.ln_1.weight": 1.0251998901367188e-05,
+    "visual.transformer.resblocks.10.ln_1.bias": 1.049041748046875e-05,
+    "visual.transformer.resblocks.10.mlp.c_fc.weight": 1.0013580322265625e-05,
+    "visual.transformer.resblocks.10.mlp.c_fc.bias": 1.0251998901367188e-05,
+    "visual.transformer.resblocks.10.mlp.c_proj.weight": 1.004338264465332e-05,
+    "visual.transformer.resblocks.10.mlp.c_proj.bias": 1.0132789611816406e-05,
+    "visual.transformer.resblocks.10.ln_2.weight": 1.049041748046875e-05,
+    "visual.transformer.resblocks.10.ln_2.bias": 1.049041748046875e-05,
+    "visual.transformer.resblocks.11.attn.in_proj_weight": 1.0013580322265625e-05,
+    "visual.transformer.resblocks.11.attn.in_proj_bias": 1.0251998901367188e-05,
+    "visual.transformer.resblocks.11.attn.out_proj.weight": 1.0013580322265625e-05,
+    "visual.transformer.resblocks.11.attn.out_proj.bias": 1.0073184967041016e-05,
+    "visual.transformer.resblocks.11.ln_1.weight": 1.0251998901367188e-05,
+    "visual.transformer.resblocks.11.ln_1.bias": 1.0251998901367188e-05,
+    "visual.transformer.resblocks.11.mlp.c_fc.weight": 1.0013580322265625e-05,
+    "visual.transformer.resblocks.11.mlp.c_fc.bias": 1.0132789611816406e-05,
+    "visual.transformer.resblocks.11.mlp.c_proj.weight": 1.0013580322265625e-05,
+    "visual.transformer.resblocks.11.mlp.c_proj.bias": 1.0251998901367188e-05,
+    "visual.transformer.resblocks.11.ln_2.weight": 1.0251998901367188e-05,
+    "visual.transformer.resblocks.11.ln_2.bias": 1.0251998901367188e-05
+  },
+  "group_max_abs_changes": {
+    "visual.proj": 1.0013580322265625e-05,
+    "visual.transformer.resblocks.10": 1.049041748046875e-05,
+    "visual.transformer.resblocks.11": 1.0251998901367188e-05
+  },
+  "all_frozen_parameters_unchanged": true,
+  "audit_scope": "first optimizer step only",
+  "gradient_group_maxima": {
+    "visual.proj": 0.6025789380073547,
+    "visual.transformer.resblocks.10": 0.25794991850852966,
+    "visual.transformer.resblocks.11": 0.6917566657066345
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "mode": "image_only",
+  "blocks": 2,
+  "visual_block_indices": [
+    10,
+    11
+  ],
+  "text_block_indices": [],
+  "trainable_names": [
+    "visual.proj",
+    "visual.transformer.resblocks.10.attn.in_proj_bias",
+    "visual.transformer.resblocks.10.attn.in_proj_weight",
+    "visual.transformer.resblocks.10.attn.out_proj.bias",
+    "visual.transformer.resblocks.10.attn.out_proj.weight",
+    "visual.transformer.resblocks.10.ln_1.bias",
+    "visual.transformer.resblocks.10.ln_1.weight",
+    "visual.transformer.resblocks.10.ln_2.bias",
+    "visual.transformer.resblocks.10.ln_2.weight",
+    "visual.transformer.resblocks.10.mlp.c_fc.bias",
+    "visual.transformer.resblocks.10.mlp.c_fc.weight",
+    "visual.transformer.resblocks.10.mlp.c_proj.bias",
+    "visual.transformer.resblocks.10.mlp.c_proj.weight",
+    "visual.transformer.resblocks.11.attn.in_proj_bias",
+    "visual.transformer.resblocks.11.attn.in_proj_weight",
+    "visual.transformer.resblocks.11.attn.out_proj.bias",
+    "visual.transformer.resblocks.11.attn.out_proj.weight",
+    "visual.transformer.resblocks.11.ln_1.bias",
+    "visual.transformer.resblocks.11.ln_1.weight",
+    "visual.transformer.resblocks.11.ln_2.bias",
+    "visual.transformer.resblocks.11.ln_2.weight",
+    "visual.transformer.resblocks.11.mlp.c_fc.bias",
+    "visual.transformer.resblocks.11.mlp.c_fc.weight",
+    "visual.transformer.resblocks.11.mlp.c_proj.bias",
+    "visual.transformer.resblocks.11.mlp.c_proj.weight"
+  ],
+  "trainable_parameters": 14568960,
+  "trainable_shapes": {
+    "visual.proj": [
+      768,
+      512
+    ],
+    "visual.transformer.resblocks.10.attn.in_proj_bias": [
+      2304
+    ],
+    "visual.transformer.resblocks.10.attn.in_proj_weight": [
+      2304,
+      768
+    ],
+    "visual.transformer.resblocks.10.attn.out_proj.bias": [
+      768
+    ],
+    "visual.transformer.resblocks.10.attn.out_proj.weight": [
+      768,
+      768
+    ],
+    "visual.transformer.resblocks.10.ln_1.bias": [
+      768
+    ],
+    "visual.transformer.resblocks.10.ln_1.weight": [
+      768
+    ],
+    "visual.transformer.resblocks.10.ln_2.bias": [
+      768
+    ],
+    "visual.transformer.resblocks.10.ln_2.weight": [
+      768
+    ],
+    "visual.transformer.resblocks.10.mlp.c_fc.bias": [
+      3072
+    ],
+    "visual.transformer.resblocks.10.mlp.c_fc.weight": [
+      3072,
+      768
+    ],
+    "visual.transformer.resblocks.10.mlp.c_proj.bias": [
+      768
+    ],
+    "visual.transformer.resblocks.10.mlp.c_proj.weight": [
+      768,
+      3072
+    ],
+    "visual.transformer.resblocks.11.attn.in_proj_bias": [
+      2304
+    ],
+    "visual.transformer.resblocks.11.attn.in_proj_weight": [
+      2304,
+      768
+    ],
+    "visual.transformer.resblocks.11.attn.out_proj.bias": [
+      768
+    ],
+    "visual.transformer.resblocks.11.attn.out_proj.weight": [
+      768,
+      768
+    ],
+    "visual.transformer.resblocks.11.ln_1.bias": [
+      768
+    ],
+    "visual.transformer.resblocks.11.ln_1.weight": [
+      768
+    ],
+    "visual.transformer.resblocks.11.ln_2.bias": [
+      768
+    ],
+    "visual.transformer.resblocks.11.ln_2.weight": [
+      768
+    ],
+    "visual.transformer.resblocks.11.mlp.c_fc.bias": [
+      3072
+    ],
+    "visual.transformer.resblocks.11.mlp.c_fc.weight": [
+      3072,
+      768
+    ],
+    "visual.transformer.resblocks.11.mlp.c_proj.bias": [
+      768
+    ],
+    "visual.transformer.resblocks.11.mlp.c_proj.weight": [
+      768,
+      3072
+    ]
+  },
+  "logit_scale_frozen": true,
+  "outside_block_layer_norms_frozen": true,
+  "embeddings_and_visual_stem_frozen": true
+}

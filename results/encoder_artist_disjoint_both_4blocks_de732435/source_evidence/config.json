@@ -1,0 +1,24 @@
+{
+  "checkpoint": "ViT-B/32",
+  "split_protocol": "artist_disjoint",
+  "batch_size": 32,
+  "epochs": 3,
+  "learning_rate": 1e-05,
+  "weight_decay": 0.01,
+  "seed": 42,
+  "truncate": true,
+  "adaptation": "partial_encoder",
+  "experiment": "encoder_ablations",
+  "checkpoint_schema": 2,
+  "encoder_mode": "both",
+  "unfreeze_blocks": 4,
+  "text_mode": "legacy_comment",
+  "input_policy": "clip_tokenize_description_truncate_77",
+  "gradient_clip_norm": 1.0,
+  "smoke_test": false,
+  "query_fields": [
+    "DESCRIPTION"
+  ],
+  "dtype": "float32",
+  "selection_metric": "mrr"
+}

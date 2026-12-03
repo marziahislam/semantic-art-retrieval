@@ -1,0 +1,50 @@
+[
+  {
+    "split": "official",
+    "condition": "both_2blocks",
+    "logged_training_validation_seconds": 1408.6323702591471,
+    "peak_gpu_allocated_bytes": 1306417152,
+    "mrr_gain_over_own_frozen": 0.0957086980342865
+  },
+  {
+    "split": "official",
+    "condition": "both_4blocks",
+    "logged_training_validation_seconds": 1029.7467566411942,
+    "peak_gpu_allocated_bytes": 1897479168,
+    "mrr_gain_over_own_frozen": 0.10088515281677246
+  },
+  {
+    "split": "official",
+    "reference": "both_2blocks",
+    "treatment": "both_4blocks",
+    "mrr_difference": 0.005176454782485962,
+    "recall@1_difference_percentage_points": 0.0,
+    "recall@5_difference_percentage_points": 0.6548166275024414,
+    "recall@10_difference_percentage_points": 1.8709063529968262,
+    "all_recall_directions_match_prediction": false
+  },
+  {
+    "split": "artist_disjoint",
+    "condition": "both_2blocks",
+    "logged_training_validation_seconds": 1210.256026939489,
+    "peak_gpu_allocated_bytes": 1306417152,
+    "mrr_gain_over_own_frozen": 0.044480741024017334
+  },
+  {
+    "split": "artist_disjoint",
+    "condition": "both_4blocks",
+    "logged_training_validation_seconds": 941.1930568413809,
+    "peak_gpu_allocated_bytes": 1897479168,
+    "mrr_gain_over_own_frozen": 0.03916946053504944
+  },
+  {
+    "split": "artist_disjoint",
+    "reference": "both_2blocks",
+    "treatment": "both_4blocks",
+    "mrr_difference": -0.0053112804889678955,
+    "recall@1_difference_percentage_points": -0.3350883722305298,
+    "recall@5_difference_percentage_points": -0.430828332901001,
+    "recall@10_difference_percentage_points": -0.09573996067047119,
+    "all_recall_directions_match_prediction": true
+  }
+]

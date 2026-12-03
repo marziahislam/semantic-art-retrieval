@@ -1,0 +1,15 @@
+{
+  "hypothesis": "H3",
+  "single_seed_direction": "no predicted recall direction observed (ties possible)",
+  "hardware_by_condition": {
+    "artist_disjoint/both/2": {
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+      "cuda_runtime": "12.8"
+    },
+    "artist_disjoint/image_only/2": {
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+      "cuda_runtime": "12.8"
+    }
+  },
+  "limitations": "Descriptive single-seed validation comparison after MRR checkpoint selection; no statistical confirmation. Compare within each split/gallery. Test sets remain reserved."
+}

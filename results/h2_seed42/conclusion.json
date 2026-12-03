@@ -1,0 +1,23 @@
+{
+  "hypothesis": "H2",
+  "single_seed_direction": "mixed recall directions; full hypothesis not supported by this run",
+  "hardware_by_condition": {
+    "official/both/2": {
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+      "cuda_runtime": "12.8"
+    },
+    "official/both/4": {
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+      "cuda_runtime": "12.8"
+    },
+    "artist_disjoint/both/2": {
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+      "cuda_runtime": "12.8"
+    },
+    "artist_disjoint/both/4": {
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+      "cuda_runtime": "12.8"
+    }
+  },
+  "limitations": "Descriptive single-seed validation comparison after MRR checkpoint selection; no statistical confirmation. Compare within each split/gallery. Test sets remain reserved."
+}

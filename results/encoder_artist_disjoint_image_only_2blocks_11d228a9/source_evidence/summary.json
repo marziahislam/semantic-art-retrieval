@@ -1,0 +1,211 @@
+{
+  "config": {
+    "checkpoint": "ViT-B/32",
+    "split_protocol": "artist_disjoint",
+    "batch_size": 32,
+    "epochs": 3,
+    "learning_rate": 1e-05,
+    "weight_decay": 0.01,
+    "seed": 42,
+    "truncate": true,
+    "adaptation": "partial_encoder",
+    "experiment": "encoder_ablations",
+    "checkpoint_schema": 2,
+    "encoder_mode": "image_only",
+    "unfreeze_blocks": 2,
+    "text_mode": "legacy_comment",
+    "input_policy": "clip_tokenize_description_truncate_77",
+    "gradient_clip_norm": 1.0,
+    "smoke_test": false,
+    "query_fields": [
+      "DESCRIPTION"
+    ],
+    "dtype": "float32",
+    "selection_metric": "mrr"
+  },
+  "best_epoch": 1,
+  "baseline_metrics": {
+    "num_queries": 2089,
+    "gallery_size": 2089,
+    "recall@1": 0.10052657127380371,
+    "recall@5": 0.2489229291677475,
+    "recall@10": 0.34992820024490356,
+    "mrr": 0.18047459423542023
+  },
+  "best_metrics": {
+    "num_queries": 2089,
+    "gallery_size": 2089,
+    "recall@1": 0.128291055560112,
+    "recall@5": 0.30588799715042114,
+    "recall@10": 0.40641453862190247,
+    "mrr": 0.21892474591732025
+  },
+  "checkpoint_reproduced": true,
+  "update_checks": {
+    "trainable_max_abs_changes": {
+      "visual.proj": 1.0013580322265625e-05,
+      "visual.transformer.resblocks.10.attn.in_proj_weight": 1.0013580322265625e-05,
+      "visual.transformer.resblocks.10.attn.in_proj_bias": 1.049041748046875e-05,
+      "visual.transformer.resblocks.10.attn.out_proj.weight": 1.0013580322265625e-05,
+      "visual.transformer.resblocks.10.attn.out_proj.bias": 1.0073184967041016e-05,
+      "visual.transformer.resblocks.10.ln_1.weight": 1.0251998901367188e-05,
+      "visual.transformer.resblocks.10.ln_1.bias": 1.049041748046875e-05,
+      "visual.transformer.resblocks.10.mlp.c_fc.weight": 1.0013580322265625e-05,
+      "visual.transformer.resblocks.10.mlp.c_fc.bias": 1.0251998901367188e-05,
+      "visual.transformer.resblocks.10.mlp.c_proj.weight": 1.004338264465332e-05,
+      "visual.transformer.resblocks.10.mlp.c_proj.bias": 1.0132789611816406e-05,
+      "visual.transformer.resblocks.10.ln_2.weight": 1.049041748046875e-05,
+      "visual.transformer.resblocks.10.ln_2.bias": 1.049041748046875e-05,
+      "visual.transformer.resblocks.11.attn.in_proj_weight": 1.0013580322265625e-05,
+      "visual.transformer.resblocks.11.attn.in_proj_bias": 1.0251998901367188e-05,
+      "visual.transformer.resblocks.11.attn.out_proj.weight": 1.0013580322265625e-05,
+      "visual.transformer.resblocks.11.attn.out_proj.bias": 1.0073184967041016e-05,
+      "visual.transformer.resblocks.11.ln_1.weight": 1.0251998901367188e-05,
+      "visual.transformer.resblocks.11.ln_1.bias": 1.0251998901367188e-05,
+      "visual.transformer.resblocks.11.mlp.c_fc.weight": 1.0013580322265625e-05,
+      "visual.transformer.resblocks.11.mlp.c_fc.bias": 1.0132789611816406e-05,
+      "visual.transformer.resblocks.11.mlp.c_proj.weight": 1.0013580322265625e-05,
+      "visual.transformer.resblocks.11.mlp.c_proj.bias": 1.0251998901367188e-05,
+      "visual.transformer.resblocks.11.ln_2.weight": 1.0251998901367188e-05,
+      "visual.transformer.resblocks.11.ln_2.bias": 1.0251998901367188e-05
+    },
+    "group_max_abs_changes": {
+      "visual.proj": 1.0013580322265625e-05,
+      "visual.transformer.resblocks.10": 1.049041748046875e-05,
+      "visual.transformer.resblocks.11": 1.0251998901367188e-05
+    },
+    "all_frozen_parameters_unchanged": true,
+    "audit_scope": "first optimizer step only",
+    "gradient_group_maxima": {
+      "visual.proj": 0.6025789380073547,
+      "visual.transformer.resblocks.10": 0.25794991850852966,
+      "visual.transformer.resblocks.11": 0.6917566657066345
+    }
+  },
+  "adaptation_spec": {
+    "mode": "image_only",
+    "blocks": 2,
+    "visual_block_indices": [
+      10,
+      11
+    ],
+    "text_block_indices": [],
+    "trainable_names": [
+      "visual.proj",
+      "visual.transformer.resblocks.10.attn.in_proj_bias",
+      "visual.transformer.resblocks.10.attn.in_proj_weight",
+      "visual.transformer.resblocks.10.attn.out_proj.bias",
+      "visual.transformer.resblocks.10.attn.out_proj.weight",
+      "visual.transformer.resblocks.10.ln_1.bias",
+      "visual.transformer.resblocks.10.ln_1.weight",
+      "visual.transformer.resblocks.10.ln_2.bias",
+      "visual.transformer.resblocks.10.ln_2.weight",
+      "visual.transformer.resblocks.10.mlp.c_fc.bias",
+      "visual.transformer.resblocks.10.mlp.c_fc.weight",
+      "visual.transformer.resblocks.10.mlp.c_proj.bias",
+      "visual.transformer.resblocks.10.mlp.c_proj.weight",
+      "visual.transformer.resblocks.11.attn.in_proj_bias",
+      "visual.transformer.resblocks.11.attn.in_proj_weight",
+      "visual.transformer.resblocks.11.attn.out_proj.bias",
+      "visual.transformer.resblocks.11.attn.out_proj.weight",
+      "visual.transformer.resblocks.11.ln_1.bias",
+      "visual.transformer.resblocks.11.ln_1.weight",
+      "visual.transformer.resblocks.11.ln_2.bias",
+      "visual.transformer.resblocks.11.ln_2.weight",
+      "visual.transformer.resblocks.11.mlp.c_fc.bias",
+      "visual.transformer.resblocks.11.mlp.c_fc.weight",
+      "visual.transformer.resblocks.11.mlp.c_proj.bias",
+      "visual.transformer.resblocks.11.mlp.c_proj.weight"
+    ],
+    "trainable_parameters": 14568960,
+    "trainable_shapes": {
+      "visual.proj": [
+        768,
+        512
+      ],
+      "visual.transformer.resblocks.10.attn.in_proj_bias": [
+        2304
+      ],
+      "visual.transformer.resblocks.10.attn.in_proj_weight": [
+        2304,
+        768
+      ],
+      "visual.transformer.resblocks.10.attn.out_proj.bias": [
+        768
+      ],
+      "visual.transformer.resblocks.10.attn.out_proj.weight": [
+        768,
+        768
+      ],
+      "visual.transformer.resblocks.10.ln_1.bias": [
+        768
+      ],
+      "visual.transformer.resblocks.10.ln_1.weight": [
+        768
+      ],
+      "visual.transformer.resblocks.10.ln_2.bias": [
+        768
+      ],
+      "visual.transformer.resblocks.10.ln_2.weight": [
+        768
+      ],
+      "visual.transformer.resblocks.10.mlp.c_fc.bias": [
+        3072
+      ],
+      "visual.transformer.resblocks.10.mlp.c_fc.weight": [
+        3072,
+        768
+      ],
+      "visual.transformer.resblocks.10.mlp.c_proj.bias": [
+        768
+      ],
+      "visual.transformer.resblocks.10.mlp.c_proj.weight": [
+        768,
+        3072
+      ],
+      "visual.transformer.resblocks.11.attn.in_proj_bias": [
+        2304
+      ],
+      "visual.transformer.resblocks.11.attn.in_proj_weight": [
+        2304,
+        768
+      ],
+      "visual.transformer.resblocks.11.attn.out_proj.bias": [
+        768
+      ],
+      "visual.transformer.resblocks.11.attn.out_proj.weight": [
+        768,
+        768
+      ],
+      "visual.transformer.resblocks.11.ln_1.bias": [
+        768
+      ],
+      "visual.transformer.resblocks.11.ln_1.weight": [
+        768
+      ],
+      "visual.transformer.resblocks.11.ln_2.bias": [
+        768
+      ],
+      "visual.transformer.resblocks.11.ln_2.weight": [
+        768
+      ],
+      "visual.transformer.resblocks.11.mlp.c_fc.bias": [
+        3072
+      ],
+      "visual.transformer.resblocks.11.mlp.c_fc.weight": [
+        3072,
+        768
+      ],
+      "visual.transformer.resblocks.11.mlp.c_proj.bias": [
+        768
+      ],
+      "visual.transformer.resblocks.11.mlp.c_proj.weight": [
+        768,
+        3072
+      ]
+    },
+    "logit_scale_frozen": true,
+    "outside_block_layer_norms_frozen": true,
+    "embeddings_and_visual_stem_frozen": true
+  }
+}
