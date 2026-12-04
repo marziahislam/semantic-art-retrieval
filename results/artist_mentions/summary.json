@@ -1,0 +1,65 @@
+{
+  "name_rule": "capitalized AUTHOR name, whole word, case/accent-insensitive",
+  "min_name_length": 4,
+  "generic_names_skipped": [
+    "ANON",
+    "ANONYMOUS",
+    "DUTCH",
+    "ENGLISH",
+    "FLEMISH",
+    "FRENCH",
+    "GERMAN",
+    "ITALIAN",
+    "MASTER",
+    "NETHERLANDISH",
+    "SPANISH",
+    "UNIDENTIFIED",
+    "UNKNOWN",
+    "WORKSHOP"
+  ],
+  "checked_77_token_window": true,
+  "splits": {
+    "official_train": {
+      "comments": 19244,
+      "checkable": 18328,
+      "mentions_artist": 11127,
+      "mention_within_77_tokens": 9353,
+      "fraction_of_checkable": 0.6071038847664775
+    },
+    "official_val": {
+      "comments": 1069,
+      "checkable": 1004,
+      "mentions_artist": 624,
+      "mention_within_77_tokens": 519,
+      "fraction_of_checkable": 0.6215139442231076
+    },
+    "official_test": {
+      "comments": 1069,
+      "checkable": 1001,
+      "mentions_artist": 610,
+      "mention_within_77_tokens": 519,
+      "fraction_of_checkable": 0.6093906093906094
+    },
+    "artist_disjoint_train": {
+      "comments": 16708,
+      "checkable": 16252,
+      "mentions_artist": 9976,
+      "mention_within_77_tokens": 8383,
+      "fraction_of_checkable": 0.6138321437361556
+    },
+    "artist_disjoint_val": {
+      "comments": 2089,
+      "checkable": 2007,
+      "mentions_artist": 1229,
+      "mention_within_77_tokens": 1027,
+      "fraction_of_checkable": 0.6123567513702043
+    },
+    "artist_disjoint_test": {
+      "comments": 2089,
+      "checkable": 2074,
+      "mentions_artist": 1156,
+      "mention_within_77_tokens": 981,
+      "fraction_of_checkable": 0.5573770491803278
+    }
+  }
+}
