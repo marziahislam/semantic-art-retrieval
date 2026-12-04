@@ -1,0 +1,109 @@
+{
+  "rule": "Median case in each category (ties by query ID); test rankings of frozen CLIP vs. the validation-selected model per split.",
+  "examples": [
+    {
+      "split": "artist_disjoint",
+      "category": "improved",
+      "query_id": "18789-guard412.jpg",
+      "model": "both_2blocks",
+      "rank_frozen": 5,
+      "rank_adapted": 1,
+      "content_score": 0.05,
+      "names_artist": true,
+      "category_size": 127,
+      "figure": "figures/artist_disjoint_improved.png",
+      "excerpt": "The painting shows a view of the entrance to the Grand Canal with the church of Santa Maria della Salute and the Punta della Dogana. This composition was repeated by Guardi several times with differences in the boats \u2026"
+    },
+    {
+      "split": "artist_disjoint",
+      "category": "worsened",
+      "query_id": "31465-odysseus.jpg",
+      "model": "both_2blocks",
+      "rank_frozen": 7,
+      "rank_adapted": 18,
+      "content_score": -0.059,
+      "names_artist": false,
+      "category_size": 652,
+      "figure": "figures/artist_disjoint_worsened.png",
+      "excerpt": "The painting represents a scene from the Odysseia in an early Renaissance setting. It is severely damaged."
+    },
+    {
+      "split": "artist_disjoint",
+      "category": "visual_failure",
+      "query_id": "39777-03parma.jpg",
+      "model": "both_2blocks",
+      "rank_frozen": 83,
+      "rank_adapted": 51,
+      "content_score": 0.115,
+      "names_artist": false,
+      "category_size": 212,
+      "figure": "figures/artist_disjoint_visual_failure.png",
+      "excerpt": "This portrait is an early work by Titian. The sitter is Gian Giacomo Bartolotti (1465/70-1530), the scion of a well-known family of physicians active in various towns - Bologna, Cremona and Venice - in northern Italy. \u2026"
+    },
+    {
+      "split": "artist_disjoint",
+      "category": "contextual_failure",
+      "query_id": "33947-herculet.jpg",
+      "model": "both_2blocks",
+      "rank_frozen": 89,
+      "rank_adapted": 66,
+      "content_score": -0.019,
+      "names_artist": true,
+      "category_size": 311,
+      "figure": "figures/artist_disjoint_contextual_failure.png",
+      "excerpt": "Ferdinando Gonzaga (1587-1626), after becoming the sixth duke of Mantua, commissioned new pictorial decoration for the ducal apartments. To decorate the galleries halls of his palace of delights, the duke commissioned \u2026"
+    },
+    {
+      "split": "official",
+      "category": "improved",
+      "query_id": "18638-3view3lr.jpg",
+      "model": "both_4blocks",
+      "rank_frozen": 5,
+      "rank_adapted": 1,
+      "content_score": 0.125,
+      "names_artist": false,
+      "category_size": 149,
+      "figure": "figures/official_improved.png",
+      "excerpt": "The picture shows the left and right wings of the third view of the Isenheim Altarpiece"
+    },
+    {
+      "split": "official",
+      "category": "worsened",
+      "query_id": "35815-summerfl.jpg",
+      "model": "both_4blocks",
+      "rank_frozen": 5,
+      "rank_adapted": 12,
+      "content_score": 0.067,
+      "names_artist": true,
+      "category_size": 266,
+      "figure": "figures/official_worsened.png",
+      "excerpt": "Ruysch's works at the end of the seventeenth century are characterised by their soft light, harmonious colours and gentle, elegant composition. This painting is signed lower right: Rachel Ruysch"
+    },
+    {
+      "split": "official",
+      "category": "visual_failure",
+      "query_id": "16534-s_jerome.jpg",
+      "model": "both_4blocks",
+      "rank_frozen": 177,
+      "rank_adapted": 49,
+      "content_score": 0.036,
+      "names_artist": false,
+      "category_size": 64,
+      "figure": "figures/official_visual_failure.png",
+      "excerpt": "This panel is from the upper register of a reconstructed polyptych. The companion panels in the upper register show Sts Sebastian and Peter, the Crucifixion and St Lawrence. The main panels with which the upper \u2026"
+    },
+    {
+      "split": "official",
+      "category": "contextual_failure",
+      "query_id": "19863-2guildf3.jpg",
+      "model": "both_4blocks",
+      "rank_frozen": 40,
+      "rank_adapted": 59,
+      "content_score": -0.077,
+      "names_artist": false,
+      "category_size": 108,
+      "figure": "figures/official_contextual_failure.png",
+      "excerpt": "This painting is a copy of the portrait of Lady Mary Guildford (Art Museum, Saint Louis) executed in the mid-sixteenth century by an anonymous English artist"
+    }
+  ]
+}

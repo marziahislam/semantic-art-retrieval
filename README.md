@@ -8,9 +8,11 @@ CS 7643 / 4644
 | Official frozen/projection-only baseline | Completed, original full-comment protocol | [Original results](results/projection_90b55b2d/README.md) |
 | Artist-disjoint frozen/projection baseline | Completed, full-comment protocol | [Disjoint results](results/projection_f090c419/README.md) |
 | H1 metadata experiment | All four training runs and aggregate validation analysis completed | [H1 results and limitations](results/h1_seed42/README.md) |
-| H2 block-depth / H3 image-only ablations | Code prepared and CPU-tested; PACE training pending | [Encoder run instructions](#h2-and-h3-selective-encoder-adaptation) |
-| Final test evaluation | Not implemented/performed yet | Freeze validation choices, implement checkpoint evaluation, then evaluate both reserved test splits |
-| Final qualitative analysis/report/video | Pending | Existing original-run figures are available; new H1/H2/H3 interpretation and final deliverables remain |
+| H2 block-depth / H3 image-only ablations | All five training runs and comparisons completed | [H2 results](results/h2_seed42/README.md), [H3 results](results/h3_seed42/README.md) |
+| Final test evaluation | Completed once for frozen CLIP and all five H2/H3 runs | [Test results](results/test_seed42/README.md) |
+| Artist names in comments | Audit and test-time masking check completed | [Audit](results/artist_mentions/README.md), [masked test results](results/test_masked_seed42/README.md) |
+| Qualitative analysis | Rule-selected test examples and visual vs. contextual breakdown | [Qualitative examples](results/qualitative_test/README.md) |
+| Final report/video | Pending | All experiments are done; see [Final results summary](#final-results-summary) |
 
 **H1 finding:** metadata increases adapted MRR by 20.86% relative on the official
 split and 27.30% on the artist-disjoint split, opposite H1's predicted direction.
@@ -19,26 +21,38 @@ The comment-only controls are budgeted to 35 tokens and are distinct from the ol
 full-comment results. The exact shared [text policy](splits/h1_text_policy.json)
 and [artist-disjoint partition](splits/artist_disjoint_seed42/manifest.json) are committed.
 
-A teammate continuing H2/H3 needs the repository, original SemArt data and a working
-PACE `semantic-art` environment. H2/H3 start from pretrained CLIP, so earlier adapted
-weights are not prerequisites. Run the standalone `semart_encoder_ablation.ipynb`
-with `prepare_splits.py` and `encoder_adaptation.py` alongside it; use
-`compare_encoder_ablations.py` for completed comparisons. Four both-encoder runs
-(two/four blocks on official/disjoint) cover H2; one additional disjoint image-only
-two-block run covers H3 by reusing the disjoint both-encoder two-block reference.
-Neither full H2/H3 runs nor GPU runtime for them have been measured in this checkout.
+**H2 finding:** not fully supported (mixed). Four blocks scored below two blocks on all
+Recall metrics on the artist-disjoint split and above on Recall@5/10 on the official
+split, but official Recall@1 was tied. **H3 finding:** not supported; image-only adaptation
+scored slightly below adapting both encoders on all Recall metrics. Both are single-seed
+validation comparisons with differences under 2 percentage points.
 
-To finish the coding after those runs:
+**Test finding:** the validation-selected models beat frozen CLIP on both test sets
+(MRR +23.6% artist-disjoint, +38.0% official), but the ordering among adapted
+configurations did not carry over from validation to test. See
+[Final results summary](#final-results-summary).
 
-1. Verify/export H2/H3 results and assess the predicted Recall directions.
-2. Select configurations from validation only; implement evaluation that restores
-   each adapter schema and evaluates the official and artist-disjoint test galleries.
-   The H1 text modes/policy and H2/H3 full-comment policy must remain distinct.
-3. Produce representative improvements, regressions and visible-content/contextual
-   failure examples from the selected runs. Existing helpers cover the original
-   experiment only; extend them for the new methods as needed.
-4. Assemble final report tables/figures, reproducibility/data limitations, hypothesis
-   conclusions and technical team contributions; complete the separately specified video.
+### Final results summary
+
+| Test set | Frozen CLIP MRR | Selected model | Selected MRR | Masked: frozen -> selected |
+| --- | ---: | --- | ---: | --- |
+| Artist-disjoint (2,089) | 0.1811 | both encoders, 2 blocks | 0.2239 | 0.1665 -> 0.2152 |
+| Official (1,069) | 0.2832 | both encoders, 4 blocks | 0.3909 | 0.2484 -> 0.3519 |
+
+- Models were selected by validation MRR before any test scoring; `evaluate_test.py`
+  was run once, then once more with `--mask-artist-names`.
+- About 56-62% of comments name their own artist (about half within CLIP's 77 tokens).
+  Hiding those names lowers every model's score, frozen CLIP included, but the gain
+  from adaptation remains (+29.2% / +41.7% MRR with names masked).
+- 55-59% of comments are longer than CLIP's 77-token limit
+  (`results/h1_*/source_evidence/text_audit.json`).
+- Comments that mostly describe visible content are retrieved far more often than
+  mostly historical ones ([qualitative breakdown](results/qualitative_test/README.md)).
+- Limitations: one seed; validation-selected checkpoints; test evaluation ran on a V100
+  while H2/H3 trained on an RTX PRO 6000; masking is test-time only; H1 used a 35-token
+  comment budget, unlike the full-comment H2/H3 runs.
+
+Remaining work is the final report and video.
 
 **Storage convention:** match the original repository: code, small JSON/CSV evidence,
 tables and PNG/SVG report figures go in Git under `results/`; datasets, environments,
@@ -46,7 +60,9 @@ caches and model/optimizer binaries stay ignored. All four H1 run evidence folde
 are committed under their corresponding `results/h1_*/source_evidence/` paths.
 `compare_h1.py` accepts these folders directly, so analysis needs no model weights.
 
-**Checkpoint handoff still requires a separate transfer.** The tracked
+**Checkpoint handoff still requires a separate transfer.** The five H2/H3 checkpoints
+(`artifacts/encoder_*`) are in Marziah's PACE scratch folder
+(`~/scratch/semantic-art-retrieval/artifacts/`). The tracked
 [checkpoint inventory](results/checkpoint_inventory.json) lists filenames, sizes,
 SHA256 hashes and purposes for the weights present in the originating local checkout.
 These binaries are NOT included in a clone and no shared download URL is configured.
@@ -192,6 +208,8 @@ Keep tokens out of Git. End Jupyter with Ctrl+C and leave the compute shell with
    R@5 = 0.50, R@10 = 0.75, MRR approximately 0.422727.
 
 ## Later experiments
+
+All items below are now complete; see [Current handoff](#current-handoff).
 
 - Add a deterministic artist-grouped split with artist-disjoint train/validation/test
   groups; save a split manifest, seed, counts, and unknown-artist handling.
@@ -631,3 +649,28 @@ CPU checks (PyTorch required for encoder/autograd and notebook integration tests
 python -m unittest discover -s tests -p 'test_encoder*.py' -v
 python -m unittest discover -s tests -p 'test_compare_encoder_ablations.py' -v
 ```
+
+
+## Test evaluation, artist-name audit and qualitative examples
+
+Run from the project folder on PACE. Only `evaluate_test.py` needs a GPU (about 15
+minutes; a CPU session also works, just slower). Each script refuses to overwrite an
+existing output folder.
+
+```bash
+# Test sets, run once after validation choices are fixed
+python evaluate_test.py --runs artifacts/encoder_* --output results/test_seed42
+# Same models with each comment's own artist name replaced by "the artist"
+python evaluate_test.py --runs artifacts/encoder_* --output results/test_masked_seed42 \
+    --mask-artist-names --compare-to results/test_seed42/test_metrics.csv
+# How many comments name their own artist (CPU)
+python audit_artist_mentions.py --output results/artist_mentions
+# Rule-selected qualitative examples from the test rankings (CPU, needs SemArt images)
+python qualitative_examples.py --output results/qualitative_test
+```
+
+`evaluate_test.py` scores each run only on its own split's test set, because both
+splits contain the same paintings. Name matching in the audit and in masking uses the
+capitalized part of SemArt's `AUTHOR` field, so anglicized names (e.g. "Titian") are
+not counted; the counts are a lower bound.
+
