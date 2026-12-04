@@ -1,0 +1,43 @@
+% Add \usepackage{graphicx} to the preamble.
+% Upload selected PNGs beside the main report .tex file.
+% Copy only desired blocks; the final two are optional.
+
+% Methods: after architecture introduction, before loss details
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{method_overview.png}
+\caption{Dual-encoder retrieval and adaptation settings for CLIP ViT-B/32. Image and text projections produce normalized 512-dimensional embeddings, ranked by cosine similarity. Filled cells identify trained blocks/projections; other parameters and the logit scale remain frozen. H1 uses budgeted comments with optional metadata; H2/H3 use ordinary comment truncation.}
+\label{fig:method-overview}
+\end{figure}
+
+% Results: after explaining the H1-H3 comparison protocols
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{hypothesis_summary.png}
+\caption{Validation outcomes for H1--H3, using one seed. H1: metadata MRR gains are 20.86\% on official data and 27.30\% on artist-disjoint data, opposite the prediction. H2: four-minus-two-block Recall differences partially match the prediction; official R@1 ties. H3: image-only minus both-encoder differences oppose the prediction. H1 uses relative percent MRR gain; H2/H3 use Recall percentage points.}
+\label{fig:hypothesis-summary}
+\end{figure}
+
+% Results/Discussion: immediately after the held-out test table
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{validation_to_test.png}
+\caption{Validation and held-out test MRR for encoder adaptation and matching frozen baselines. Stars mark configurations selected by validation MRR. The artist-disjoint ordering reverses: two blocks lead on validation, but four lead on test. Gallery sizes are 1,069 official and 2,089 artist-disjoint paintings; panel y-axis ranges differ. Compare methods within each split.}
+\label{fig:validation-test}
+\end{figure}
+
+% Optional: replace the old teaser OR use in qualitative analysis
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{qualitative_success_failure.png}
+\caption{Success and persistent failure from the original projection-only official-validation experiment. Paired-image rank changes from 3 to 1 in the success and remains 2 in the failure. Columns show the paired painting and the top result of each model; green marks the paired painting. Excerpts are display-only and ranks use the full 1,069-image gallery. These are illustrative original-run cases, not H2/H3 test examples.}
+\label{fig:qualitative-cases}
+\end{figure}
+
+% Optional: optimization/checkpoint-selection discussion
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{encoder_training_progress.png}
+\caption{Training contrastive loss and validation MRR during three epochs of encoder adaptation. Epoch 0 is frozen CLIP and has no training loss. Stars mark the selected checkpoint for each configuration. Loss continues decreasing while artist-disjoint MRR peaks earlier, illustrating why lower training loss does not guarantee better retrieval.}
+\label{fig:encoder-training}
+\end{figure}

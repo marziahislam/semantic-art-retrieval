@@ -631,3 +631,15 @@ CPU checks (PyTorch required for encoder/autograd and notebook integration tests
 python -m unittest discover -s tests -p 'test_encoder*.py' -v
 python -m unittest discover -s tests -p 'test_compare_encoder_ablations.py' -v
 ```
+
+## Final-report figures
+
+The [figure pack](results/final_report_figures/README.md) contains verified,
+large-text PNG/SVG figures for the final report. Use the method overview in Methods,
+the H1-H3 summary in Results, and the validation/test ordering plot in Discussion.
+Training curves and the original-run qualitative success/failure panel are optional.
+The [placement guide](results/final_report_figures/placement.md),
+[full captions](results/final_report_figures/captions.md), and
+[LaTeX figure blocks](results/final_report_figures/insert_figures.tex) explain insertion
+and interpretation. Regenerate with `python final_report_figures.py`; no GPU,
+model weights, original images, or new training are needed.

@@ -1,0 +1,26 @@
+[
+  {
+    "category": "improved",
+    "query_id": "43477-mancini2.jpg",
+    "correct_rank_baseline": 3,
+    "correct_rank_adapted": 1,
+    "displayed_image_ids": [
+      "43477-mancini2.jpg",
+      "43479-mancini4.jpg",
+      "43477-mancini2.jpg"
+    ],
+    "source_svg": "results/projection_90b55b2d/teaser.svg"
+  },
+  {
+    "category": "unchanged_failure",
+    "query_id": "19658-campovac.jpg",
+    "correct_rank_baseline": 2,
+    "correct_rank_adapted": 2,
+    "displayed_image_ids": [
+      "19658-campovac.jpg",
+      "07237-canal606.jpg",
+      "07237-canal606.jpg"
+    ],
+    "source_svg": "results/projection_90b55b2d/qualitative_unchanged_failure.svg"
+  }
+]
