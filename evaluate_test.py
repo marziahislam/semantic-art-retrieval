@@ -1,26 +1,19 @@
-"""Test-set evaluation for our H2/H3 runs.
+"""Test-set evaluation for our H2/H3 runs. Run once, after all choices are final.
 
-This is the last step after training. For each split, we score frozen CLIP on the
-test set as a baseline, then load each run's best checkpoint (the epoch picked by
-validation MRR) and score it on the same test set.
+Scores frozen CLIP and each run's best checkpoint on its own split's test set
+(no cross-split testing, since both splits contain the same paintings).
+--mask-artist-names swaps each comment's artist name for "the artist" (no retraining).
 
-Official-split runs only get tested on the official test set, and artist-disjoint
-runs only on the artist-disjoint test set. We don't cross them over because the two
-splits are just different arrangements of the same paintings, so an official-split
-model has already trained on a lot of the artist-disjoint test images.
-
-We only run this once, after all our choices are final. Don't change anything and
-rerun it based on these numbers.
-
-Example (run from the project folder on PACE):
     python evaluate_test.py --runs artifacts/encoder_* --output results/test_seed42
-
-Uses batch size 32 and float32, same as validation in the training notebooks.
+    python evaluate_test.py --runs artifacts/encoder_* --output results/test_masked_seed42 \
+        --mask-artist-names --compare-to results/test_seed42/test_metrics.csv
 """
 import argparse
 import importlib.metadata
 import json
+import re
 import sys
+import unicodedata
 from pathlib import Path
 
 import clip
@@ -30,21 +23,43 @@ import torch.nn.functional as F
 from PIL import Image
 from torch.utils.data import DataLoader, Dataset
 
+from audit_artist_mentions import artist_names
 from encoder_adaptation import configure_model, restore_trainable
-from prepare_splits import load_artist_disjoint, load_training_metadata, read_table, sha256
+from prepare_splits import artist_key, load_artist_disjoint, load_training_metadata, read_table, sha256, unknown_artist
 
 CHECKPOINT = "ViT-B/32"
 METRIC_KEYS = ("num_queries", "gallery_size", "recall@1", "recall@5", "recall@10", "mrr")
+PLACEHOLDER = "the artist"
+
+
+def mask_artist(text, author):
+    """Swap the comment's own artist name for "the artist"; everything else stays."""
+    names = artist_names(author)
+    if not names or unknown_artist(artist_key(author)):
+        return text, 0
+    # Search a lowercase, accent-free copy, but replace in the original text.
+    chars, origin = [], []
+    for i, c in enumerate(text):
+        for d in unicodedata.normalize("NFKD", c):
+            if not unicodedata.combining(d):
+                for low in d.lower():
+                    chars.append(low)
+                    origin.append(i)
+    pattern = re.compile(r"(?<![a-z])(" + "|".join(re.escape(n) for n in names) + r")(?![a-z])")
+    spans = [(origin[m.start()], origin[m.end() - 1] + 1) for m in pattern.finditer("".join(chars))]
+    for start, end in reversed(spans):
+        text = text[:start] + PLACEHOLDER + text[end:]
+    return text, len(spans)
 
 
 class SemArtPairs(Dataset):
-    """Image + comment pairs, preprocessed the same way as in the training notebook
-    (CLIP image preprocessing, comments cut off at 77 tokens)."""
+    """Image + comment pairs, preprocessed like the training notebook."""
 
-    def __init__(self, rows, images_root, preprocess):
+    def __init__(self, rows, images_root, preprocess, mask_names=False):
         self.rows = rows
         self.images_root = images_root
         self.preprocess = preprocess
+        self.mask_names = mask_names
 
     def __len__(self):
         return len(self.rows)
@@ -53,14 +68,16 @@ class SemArtPairs(Dataset):
         row = self.rows[index]
         with Image.open(self.images_root / row["IMAGE_FILE"]) as source:
             image = self.preprocess(source.convert("RGB"))
-        tokens = clip.tokenize([row["DESCRIPTION"]], truncate=True)[0]
+        comment = row["DESCRIPTION"]
+        if self.mask_names:
+            comment, _ = mask_artist(comment, row["AUTHOR"])
+        tokens = clip.tokenize([comment], truncate=True)[0]
         return image, tokens, row["IMAGE_FILE"]
 
 
 @torch.inference_mode()
 def evaluate_retrieval(model, loader, device):
-    """Same ranking as the notebook: every query is ranked against the whole gallery,
-    and ties go to whichever painting comes first."""
+    """Same ranking and metrics as the notebook."""
     model.eval()
     image_batches, text_batches, artwork_ids = [], [], []
     for images, tokens, filenames in loader:
@@ -94,15 +111,13 @@ def evaluate_retrieval(model, loader, device):
 
 
 def load_base_model(device, cache_dir):
-    # Fresh pretrained CLIP each time, so one run's weights never leak into the next.
+    # Fresh CLIP each time so runs don't affect each other.
     model, preprocess = clip.load(CHECKPOINT, device=device, download_root=str(cache_dir), jit=False)
     return model.float(), preprocess
 
 
 def load_split(semart_root, protocol, split_dir):
-    """Load the train/val rows (to check against each run) and the test rows for a split.
-    Also makes sure no test painting (or test artist, for artist-disjoint) shows up
-    in training or validation."""
+    """Load a split's train/val/test rows and check test doesn't overlap train/val."""
     train_rows, val_rows, identity = load_training_metadata(semart_root, protocol=protocol, split_dir=split_dir)
     if protocol == "official":
         test_path = semart_root / "semart_test.csv"
@@ -123,8 +138,7 @@ def load_split(semart_root, protocol, split_dir):
 
 
 def check_run(run_dir):
-    """Skip anything we shouldn't report: smoke tests, unfinished runs, or runs that
-    aren't H2/H3 encoder runs. Checked up front so we don't waste GPU time."""
+    """Reject smoke tests, unfinished runs, and non-H2/H3 runs."""
     summary_path, checkpoint_path = run_dir / "summary.json", run_dir / "best_trainable.pt"
     if not summary_path.is_file() or not checkpoint_path.is_file():
         raise SystemExit(f"{run_dir}: missing summary.json or best_trainable.pt (unfinished run?).")
@@ -145,13 +159,21 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--project-root", type=Path, default=Path.cwd())
     parser.add_argument("--split-directory", default="artist_disjoint_seed42")
-    parser.add_argument("--batch-size", type=int, default=32)  # matches validation in the notebooks
+    parser.add_argument("--batch-size", type=int, default=32)  # same as validation
     parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--mask-artist-names", action="store_true",
+                        help="swap each comment's own artist name for 'the artist' before scoring")
+    parser.add_argument("--compare-to", type=Path,
+                        help="normal (unmasked) test_metrics.csv, to show how much masking changed each score")
     args = parser.parse_args()
 
-    # Test results only get computed once, so never overwrite an existing results folder.
+    # Never overwrite test results.
     if args.output.exists():
         raise SystemExit(f"{args.output} already exists; choose a new folder (test results are run once).")
+    if args.compare_to and not args.mask_artist_names:
+        raise SystemExit("--compare-to only makes sense together with --mask-artist-names.")
+    if args.compare_to and not args.compare_to.is_file():
+        raise SystemExit(f"{args.compare_to} not found.")
     runs = [(run_dir, *check_run(run_dir)) for run_dir in args.runs]
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     if device.type != "cuda":
@@ -166,16 +188,20 @@ def main():
     rankings_dir.mkdir()
 
     results, splits_done = [], {}
-    # Go split by split: frozen baseline first, then every run trained on that split.
+    # Per split: frozen baseline, then each run trained on it.
     protocols = sorted({summary["config"]["split_protocol"] for _, summary, _ in runs})
     for protocol in protocols:
         train_rows, val_rows, identity, test_rows, test_identity = load_split(semart_root, protocol, split_dir)
         missing = [r["IMAGE_FILE"] for r in test_rows if not (images_root / r["IMAGE_FILE"]).is_file()]
         assert not missing, f"Missing test images: {missing[:5]}"
         splits_done[protocol] = {"test_pairs": len(test_rows), **test_identity}
+        if args.mask_artist_names:
+            changed = sum(mask_artist(r["DESCRIPTION"], r["AUTHOR"])[1] > 0 for r in test_rows)
+            splits_done[protocol]["comments_with_name_masked"] = changed
+            print(f"[{protocol}] masking artist names in {changed} of {len(test_rows)} test comments")
 
         base_model, preprocess = load_base_model(device, cache_dir)
-        loader = DataLoader(SemArtPairs(test_rows, images_root, preprocess), batch_size=args.batch_size,
+        loader = DataLoader(SemArtPairs(test_rows, images_root, preprocess, args.mask_artist_names), batch_size=args.batch_size,
                             shuffle=False, num_workers=args.workers)
         metrics, rankings = evaluate_retrieval(base_model, loader, device)
         rankings.to_csv(rankings_dir / f"{protocol}_frozen.csv", index=False)
@@ -189,13 +215,13 @@ def main():
                 continue
             saved = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
             manifest = saved["split_manifest"]
-            # Make sure this run trained on exactly the same train/val data we just loaded.
+            # Check the run used the same train/val data.
             assert manifest["train_ids"] == [r["IMAGE_FILE"] for r in train_rows], f"{run_dir}: train IDs differ"
             assert manifest["val_ids"] == [r["IMAGE_FILE"] for r in val_rows], f"{run_dir}: val IDs differ"
             for key, value in identity.items():
                 assert manifest.get(key) == value, f"{run_dir}: split identity differs ({key})"
 
-            # Unfreeze the same blocks the run trained, then load its saved weights into them.
+            # Load the run's trained weights into fresh CLIP.
             model, _ = load_base_model(device, cache_dir)
             parameters, names, spec = configure_model(model, config["encoder_mode"], config["unfreeze_blocks"])
             assert saved["adaptation_spec"] == spec, f"{run_dir}: trainable parameter selection differs"
@@ -211,7 +237,7 @@ def main():
             del model
 
     table = pd.DataFrame(results)
-    # Star the model we would pick for each split based on validation MRR (not test scores).
+    # Star each split's best model by validation MRR.
     table["validation_selected"] = False
     for protocol in protocols:
         adapted = table[(table["split"] == protocol) & (table["method"] != "frozen")]
@@ -219,7 +245,8 @@ def main():
             table.loc[adapted["val_mrr"].idxmax(), "validation_selected"] = True
     table.to_csv(args.output / "test_metrics.csv", index=False)
 
-    lines = ["# Held-out test results (seed 42)", "",
+    title = "# Test results with artist names masked (seed 42)" if args.mask_artist_names else "# Held-out test results (seed 42)"
+    lines = [title, "",
              "Recall is in percent. Each run is restored from its validation-selected checkpoint.",
              "`*` marks, per split, the adapted configuration with the highest validation MRR.",
              "Compare rows only within a split: gallery sizes and training sets differ.", "",
@@ -231,6 +258,25 @@ def main():
         lines.append(f"| {row['split']} | {row['method']}{star} | {row['gallery_size']} | "
                      f"{100 * row['recall@1']:.2f} | {100 * row['recall@5']:.2f} | "
                      f"{100 * row['recall@10']:.2f} | {row['mrr']:.4f} | {val} |")
+    if args.mask_artist_names:
+        lines += ["", f"We swapped each comment's own artist name for \"{PLACEHOLDER}\" before scoring. Nothing was retrained."]
+        lines += [f"- {p}: {d['comments_with_name_masked']} of {d['test_pairs']} test comments changed"
+                  for p, d in splits_done.items()]
+    if args.compare_to:
+        before = pd.read_csv(args.compare_to)
+        merged = table.merge(before, on=["split", "method"], suffixes=("", "_unmasked"))
+        assert len(merged) == len(table), "Unmasked results don't cover the same models."
+        for key in ("recall@1", "recall@5", "recall@10", "mrr"):
+            merged[f"{key}_change"] = merged[key] - merged[f"{key}_unmasked"]
+        merged.to_csv(args.output / "masking_comparison.csv", index=False)
+        lines += ["", "## Masked minus unmasked", "",
+                  "Negative means the score dropped when names were hidden. Recall is in percentage points.", "",
+                  "| Split | Method | R@1 | R@5 | R@10 | MRR | MRR unmasked -> masked |",
+                  "| --- | --- | ---: | ---: | ---: | ---: | --- |"]
+        for row in merged.to_dict("records"):
+            lines.append(f"| {row['split']} | {row['method']} | {100 * row['recall@1_change']:+.2f} | "
+                         f"{100 * row['recall@5_change']:+.2f} | {100 * row['recall@10_change']:+.2f} | "
+                         f"{row['mrr_change']:+.4f} | {row['mrr_unmasked']:.4f} -> {row['mrr']:.4f} |")
     lines += ["", "Single seed; no significance claims. These numbers were computed once after all",
               "development choices were fixed and must not be used for further tuning."]
     (args.output / "README.md").write_text("\n".join(lines) + "\n")
@@ -247,6 +293,8 @@ def main():
         "cuda_runtime": torch.version.cuda, "packages": versions, "checkpoint": CHECKPOINT,
         "input_policy": "clip_tokenize_description_truncate_77",
         "batch_size": args.batch_size, "dtype": "float32",
+        "artist_names_masked": args.mask_artist_names,
+        "mask_placeholder": PLACEHOLDER if args.mask_artist_names else None,
     }
     (args.output / "provenance.json").write_text(json.dumps(provenance, indent=2) + "\n")
     print("\n".join(lines))

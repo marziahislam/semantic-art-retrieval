@@ -83,6 +83,96 @@
       "bytes": 11023079,
       "sha256": "2e24f837aebb68f6054cb10d83cb719a4dfb677680d7f3525e4ca68339e4de91",
       "purpose": "training resume including optimizer/RNG state"
+    },
+    {
+      "run": "encoder_artist_disjoint_both_2blocks_7dd65e1b",
+      "file": "best_trainable.pt",
+      "relative_path": "artifacts/encoder_artist_disjoint_both_2blocks_7dd65e1b/best_trainable.pt",
+      "bytes": 85081661,
+      "sha256": "4f3df2fc6d36f6d1f979a6684ff91bf7e65ff40ef3210d258b8b830b3450c79f",
+      "purpose": "selected weights for evaluation (H2/H3 encoder run)",
+      "location": "Marziah's PACE scratch"
+    },
+    {
+      "run": "encoder_artist_disjoint_both_2blocks_7dd65e1b",
+      "file": "last_training.pt",
+      "relative_path": "artifacts/encoder_artist_disjoint_both_2blocks_7dd65e1b/last_training.pt",
+      "bytes": 338784160,
+      "sha256": "3767f7bcd5c21e0e05fd5eb09f15efa751f8676a7aa679ce7971e0f4ea373b64",
+      "purpose": "training resume including optimizer/RNG state",
+      "location": "Marziah's PACE scratch"
+    },
+    {
+      "run": "encoder_artist_disjoint_both_4blocks_de732435",
+      "file": "best_trainable.pt",
+      "relative_path": "artifacts/encoder_artist_disjoint_both_4blocks_de732435/best_trainable.pt",
+      "bytes": 167021453,
+      "sha256": "aa314a5c1c6f295af5ac4a40584acfe953305683149feb65af617d53137b6a98",
+      "purpose": "selected weights for evaluation (H2/H3 encoder run)",
+      "location": "Marziah's PACE scratch"
+    },
+    {
+      "run": "encoder_artist_disjoint_both_4blocks_de732435",
+      "file": "last_training.pt",
+      "relative_path": "artifacts/encoder_artist_disjoint_both_4blocks_de732435/last_training.pt",
+      "bytes": 666544496,
+      "sha256": "c78e7e39fd879748ec5d23ebeec917f9e16318a5b4a3180ff2483d7b49efcf47",
+      "purpose": "training resume including optimizer/RNG state",
+      "location": "Marziah's PACE scratch"
+    },
+    {
+      "run": "encoder_artist_disjoint_image_only_2blocks_11d228a9",
+      "file": "best_trainable.pt",
+      "relative_path": "artifacts/encoder_artist_disjoint_image_only_2blocks_11d228a9/best_trainable.pt",
+      "bytes": 58804878,
+      "sha256": "3460f5bf0515afb92a65d1a26df1590816c5d3433926def269a8209cd05c2250",
+      "purpose": "selected weights for evaluation (H2/H3 encoder run)",
+      "location": "Marziah's PACE scratch"
+    },
+    {
+      "run": "encoder_artist_disjoint_image_only_2blocks_11d228a9",
+      "file": "last_training.pt",
+      "relative_path": "artifacts/encoder_artist_disjoint_image_only_2blocks_11d228a9/last_training.pt",
+      "bytes": 233676085,
+      "sha256": "137d21118ce4ab21787bddb29b4c2eeb15c96ee83b3cc4944a3cfc014ee8509c",
+      "purpose": "training resume including optimizer/RNG state",
+      "location": "Marziah's PACE scratch"
+    },
+    {
+      "run": "encoder_official_both_2blocks_72b221cc",
+      "file": "best_trainable.pt",
+      "relative_path": "artifacts/encoder_official_both_2blocks_72b221cc/best_trainable.pt",
+      "bytes": 85122941,
+      "sha256": "6b1bb0dc0b91665da2a416332a68229e9a79fc4f70ee26e65a684be9ae9bbff3",
+      "purpose": "selected weights for evaluation (H2/H3 encoder run)",
+      "location": "Marziah's PACE scratch"
+    },
+    {
+      "run": "encoder_official_both_2blocks_72b221cc",
+      "file": "last_training.pt",
+      "relative_path": "artifacts/encoder_official_both_2blocks_72b221cc/last_training.pt",
+      "bytes": 338825440,
+      "sha256": "2ba2e66dcae333be9c22c9de849567a06083834e7eb3ff886b25332bf8a5187c",
+      "purpose": "training resume including optimizer/RNG state",
+      "location": "Marziah's PACE scratch"
+    },
+    {
+      "run": "encoder_official_both_4blocks_65283bac",
+      "file": "best_trainable.pt",
+      "relative_path": "artifacts/encoder_official_both_4blocks_65283bac/best_trainable.pt",
+      "bytes": 167062733,
+      "sha256": "23f4b44165319b29d29a9fe58e3a4917fa4706edd5275b4867783e8af824bfc3",
+      "purpose": "selected weights for evaluation (H2/H3 encoder run)",
+      "location": "Marziah's PACE scratch"
+    },
+    {
+      "run": "encoder_official_both_4blocks_65283bac",
+      "file": "last_training.pt",
+      "relative_path": "artifacts/encoder_official_both_4blocks_65283bac/last_training.pt",
+      "bytes": 666585776,
+      "sha256": "d809bc1f967a128ad085187b962d569d75c0f06b928befe54c4c3790624cd03b",
+      "purpose": "training resume including optimizer/RNG state",
+      "location": "Marziah's PACE scratch"
     }
   ]
 }
