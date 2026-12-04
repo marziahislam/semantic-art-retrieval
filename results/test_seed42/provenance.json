@@ -1,0 +1,30 @@
+{
+  "runs": [
+    "artifacts/encoder_artist_disjoint_both_2blocks_7dd65e1b",
+    "artifacts/encoder_artist_disjoint_both_4blocks_de732435",
+    "artifacts/encoder_artist_disjoint_image_only_2blocks_11d228a9",
+    "artifacts/encoder_official_both_2blocks_72b221cc",
+    "artifacts/encoder_official_both_4blocks_65283bac"
+  ],
+  "splits": {
+    "artist_disjoint": {
+      "test_pairs": 2089,
+      "partition_sha256": "6deb69f5bcc659130679f7e49794d25b6f92125f38f07eee7a4ef5f551153c76"
+    },
+    "official": {
+      "test_pairs": 1069,
+      "metadata_sha256": "6fd00b95d8e7750c37bff64b6fd8b891309accbdba6b0f9e950a2acf0a14e358"
+    }
+  },
+  "gpu": "Tesla V100-PCIE-16GB",
+  "cuda_runtime": "12.8",
+  "packages": {
+    "torch": "2.9.1+cu128",
+    "torchvision": "0.24.1+cu128",
+    "clip": "1.0"
+  },
+  "checkpoint": "ViT-B/32",
+  "input_policy": "clip_tokenize_description_truncate_77",
+  "batch_size": 32,
+  "dtype": "float32"
+}
